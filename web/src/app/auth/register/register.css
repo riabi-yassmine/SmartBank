@@ -1,0 +1,15 @@
+.cgu {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.cgu ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+}

@@ -1,0 +1,101 @@
+<div class="header">
+  <div>
+    <h1>Tableau de bord</h1>
+    <p class="page-sub">Voici un aperçu de vos finances.</p>
+  </div>
+  <label class="month">
+    Mois
+    <input type="month" [(ngModel)]="month" />
+  </label>
+</div>
+@if (error()) {
+  <p class="msg error">{{ error() }}</p>
+}
+
+@if (!hasAccounts()) {
+  <div class="panel">
+    <p>
+      Aucun compte connecté.
+      <a routerLink="/client/accounts">Connectez un compte</a> pour voir votre tableau de bord.
+    </p>
+  </div>
+}
+
+<div class="kpis">
+  <div class="kpi">
+    <span class="label">Solde total</span>
+    <span class="value">{{ total() | currency: 'TND' }}</span>
+    @if (balanceNote(); as n) {
+      <span [class]="'kpi-note ' + n.cls">{{ n.text }}</span>
+    }
+  </div>
+
+  <div class="kpi">
+    <span class="label">Revenus du mois</span>
+    <span class="value">{{ revenus() | currency: 'TND' }}</span>
+    <span [class]="'kpi-note ' + revenusNote().cls">{{ revenusNote().text }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Dépenses du mois</span>
+    <span class="value">{{ depenses() | currency: 'TND' }}</span>
+    <span [class]="'kpi-note ' + depensesNote().cls">{{ depensesNote().text }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Budget utilisé</span>
+    <span class="value">{{ budgetLabel() }}</span>
+    <span [class]="'kpi-note ' + budgetNote().cls">{{ budgetNote().text }}</span>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <div class="panel">
+    <h3>Évolution du solde</h3>
+    <p class="muted">Sur les 6 derniers mois</p>
+    <div class="chart-box">
+      <canvas #lineCanvas></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Répartition des dépenses</h3>
+    @if (expensesByCategory().length > 0) {
+      <div class="pie-zone">
+        <div class="pie-box">
+          <canvas #pieCanvas></canvas>
+        </div>
+        <ul class="legend-list">
+          @for (c of expensesByCategory(); track c.name; let i = $index) {
+            <li>
+              <span class="dot" [style.background]="colors[i % colors.length]"></span>
+              <span>{{ c.name }}</span>
+              <strong>{{ c.percent | number: '1.0-0' }} %</strong>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <p class="muted">Aucune dépense pour ce mois.</p>
+    }
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Transactions récentes</h3>
+    <a routerLink="/client/transactions">Voir tout</a>
+  </div>
+
+  @for (t of recent(); track t.id) {
+    <div class="recent-row">
+      <strong>{{ t.description }}</strong>
+      <span class="muted">{{ categoryName(t.categoryId) }}</span>
+      <span [class]="t.type === 'REVENU' ? 'revenu' : 'depense'">
+        {{ t.type === 'REVENU' ? '+' : '-' }}{{ t.amount | currency: 'TND' }}
+      </span>
+    </div>
+  } @empty {
+    <p class="muted">Aucune transaction.</p>
+  }
+</div>

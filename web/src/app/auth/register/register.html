@@ -1,0 +1,71 @@
+<div class="auth-page">
+  <aside class="auth-aside">
+    <div class="brand">
+      <span class="brand-logo">S</span>
+      <span>SmartBank</span>
+    </div>
+    <h2>Vos finances,<br />plus simples à gérer.</h2>
+    <p>Suivez vos dépenses, pilotez votre budget et anticipez votre solde en un seul endroit.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Créer un compte</h1>
+      <p class="subtitle">Rejoignez SmartBank en quelques secondes.</p>
+
+      <label>
+        Nom complet
+        <input type="text" [(ngModel)]="name" />
+      </label>
+
+      <label>
+        Adresse e-mail
+        <input type="email" placeholder="nom@exemple.com" [(ngModel)]="email" />
+      </label>
+
+      <label>
+        Mot de passe
+        <input type="password" [(ngModel)]="password" />
+      </label>
+
+      <ul class="rules">
+        <li [class.ok]="check.length">{{ check.length ? '✓' : '○' }} Au moins {{ minLength }} caractères</li>
+        <li [class.ok]="check.letter">{{ check.letter ? '✓' : '○' }} Au moins une lettre</li>
+        <li [class.ok]="check.digit">{{ check.digit ? '✓' : '○' }} Au moins un chiffre</li>
+      </ul>
+
+      <label>
+        Confirmer le mot de passe
+        <input type="password" [(ngModel)]="confirm" />
+      </label>
+
+      <details class="cgu">
+        <summary>Lire les conditions générales d'utilisation</summary>
+        <ul>
+          <li>SmartBank est un projet académique : les comptes, soldes et transactions sont entièrement fictifs.</li>
+          <li>N'utilisez jamais de vrais identifiants ou informations bancaires.</li>
+          <li>Aucun virement ni paiement réel n'est possible.</li>
+          <li>Vous acceptez l'utilisation de comptes de démonstration et d'identifiants de test.</li>
+          <li>Les prévisions et alertes de l'IA sont des estimations indicatives, pas une confirmation de fraude.</li>
+          <li>Vos données ne sont accessibles qu'à vous et aux fonctionnalités autorisées.</li>
+        </ul>
+      </details>
+
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="acceptCgu" />
+        J'accepte les conditions générales d'utilisation
+      </label>
+
+           @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+      @if (success()) {
+        <p class="success">{{ success() }}</p>
+      }
+
+      <button type="button" class="full" (click)="submit()">S'inscrire</button>
+
+      <p class="link">Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,76 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { TransactionService } from '../../core/services/transaction.service';
+import { AccountService } from '../../core/services/account.service';
+import { CategoryService } from '../../core/services/category.service';
+
+@Component({
+  selector: 'app-transactions',
+  imports: [FormsModule, CurrencyPipe, DatePipe, RouterLink],
+  templateUrl: './transactions.html',
+  styleUrl: './transactions.css'
+})
+export class Transactions {
+  private transactionService = inject(TransactionService);
+  private accountService = inject(AccountService);
+  private categoryService = inject(CategoryService);
+
+  accounts = this.accountService.accounts;
+  categories = this.categoryService.getCategories();
+  lastRefresh = this.transactionService.lastRefresh;
+
+  // US08
+  refreshing = signal(false);
+  message = signal('');
+  messageIsError = signal(false);
+
+  // US10 : filtres
+  filterFrom = signal('');
+  filterTo = signal('');
+  filterCategory = signal(0); // 0 = toutes
+  filterType = signal<'ALL' | 'REVENU' | 'DEPENSE'>('ALL');
+
+  filteredTransactions = computed(() => {
+    const from = this.filterFrom();
+    const to = this.filterTo();
+    const cat = this.filterCategory();
+    const type = this.filterType();
+
+    return this.transactionService.transactions().filter(t => {
+      if (from && t.date < from) return false;
+      if (to && t.date > to) return false;
+      if (cat !== 0 && t.categoryId !== cat) return false;
+      if (type !== 'ALL' && t.type !== type) return false;
+      return true;
+    });
+  });
+
+  accountName(id: number): string {
+    return this.accounts().find(a => a.id === id)?.name ?? '-';
+  }
+
+  categoryName(id: number): string {
+    return this.categories.find(c => c.id === id)?.name ?? '-';
+  }
+
+  async refresh(): Promise<void> {
+    if (this.refreshing()) return;
+    this.refreshing.set(true);
+    this.message.set('');
+
+    const result = await this.transactionService.refresh();
+
+    this.message.set(result.message);
+    this.messageIsError.set(!result.success);
+    this.refreshing.set(false);
+  }
+
+  resetFilters(): void {
+    this.filterFrom.set('');
+    this.filterTo.set('');
+    this.filterCategory.set(0);
+    this.filterType.set('ALL');
+  }
+}

@@ -1,0 +1,48 @@
+<div class="auth-page">
+  <aside class="auth-aside">
+    <div class="brand">
+      <span class="brand-logo">S</span>
+      <span>SmartBank</span>
+    </div>
+    <h2>Vos finances,<br />plus simples à gérer.</h2>
+    <p>Suivez vos dépenses, pilotez votre budget et anticipez votre solde en un seul endroit.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Bienvenue sur SmartBank</h1>
+      <p class="subtitle">Connectez-vous à votre espace personnel.</p>
+
+      <label>
+        Adresse e-mail
+        <input type="email" placeholder="nom@exemple.com" [(ngModel)]="email" (keyup.enter)="submit()" />
+      </label>
+
+      <label>
+        Mot de passe
+        <input type="password" placeholder="••••••••••••" [(ngModel)]="password" (keyup.enter)="submit()" />
+      </label>
+
+      <p class="link-right"><a routerLink="/forgot-password">Mot de passe oublié ?</a></p>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <button type="button" class="full" [disabled]="loading()" (click)="submit()">
+        {{ loading() ? 'Connexion...' : 'Se connecter' }}
+      </button>
+      <p class="link">
+        Vous n'avez pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+
+      <details class="demo">
+        <summary>Comptes de démonstration</summary>
+        <p>Admin : admin&#64;smartbank.tn / Admin123</p>
+        <p>Client : yassmine&#64;test.tn / User1234</p>
+        <p>Client : ameni&#64;test.tn / User12345</p>
+      </details>
+    </div>
+  </main>
+</div>

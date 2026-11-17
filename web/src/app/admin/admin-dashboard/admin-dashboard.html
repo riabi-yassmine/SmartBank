@@ -1,0 +1,125 @@
+<h1>Tableau de bord administrateur</h1>
+@if (error()) {
+  <p class="msg error">{{ error() }}</p>
+}
+<h2>Vue générale</h2>
+<div class="kpis">
+  <div class="kpi">
+    <span class="label">Utilisateurs inscrits</span>
+    <span class="value">{{ totalUsers() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Comptes de démonstration</span>
+    <span class="value">{{ accountsCount() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Transactions enregistrées</span>
+    <span class="value">{{ transactionsCount() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Transactions suspectes (IA)</span>
+    <span class="value warn">{{ suspiciousCount }}</span>
+    <span class="hint">Disponible après intégration de l'IA</span>
+  </div>
+</div>
+<h2>Statistiques des transactions</h2>
+<div class="kpis">
+  <div class="kpi">
+    <span class="label">Montant moyen par transaction</span>
+    <span class="value">{{ averageAmount() | currency: 'TND' }}</span>
+  </div>
+</div>
+
+<h3 class="sub">Transactions par catégorie</h3>
+<div class="stats-list">
+  @for (c of byCategory(); track c.name) {
+    <div class="stat-row">
+      <strong>{{ c.name }}</strong>
+      <div class="progress"><div class="bar" [style.width.%]="c.percent"></div></div>
+      <span class="num">{{ c.count }} · {{ c.total | currency: 'TND' }}</span>
+    </div>
+  } @empty {
+    <p>Aucune transaction.</p>
+  }
+</div>
+
+<h3 class="sub">Transactions par mois</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Mois</th>
+      <th>Transactions</th>
+      <th>Revenus</th>
+      <th>Dépenses</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (m of byMonth(); track m.label) {
+      <tr>
+        <td>{{ m.label }}</td>
+        <td>{{ m.count }}</td>
+        <td class="revenu">{{ m.revenus | currency: 'TND' }}</td>
+        <td class="depense">{{ m.depenses | currency: 'TND' }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="4">Aucune transaction.</td></tr>
+    }
+  </tbody>
+</table>
+
+<h2>Comptes utilisateurs</h2>
+<div class="kpis">
+  <div class="kpi">
+    <span class="label">Comptes actifs</span>
+    <span class="value revenu">{{ activeUsers() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Comptes désactivés</span>
+    <span class="value depense">{{ disabledUsers() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Administrateurs</span>
+    <span class="value">{{ adminCount() }}</span>
+  </div>
+
+  <div class="kpi">
+    <span class="label">Clients</span>
+    <span class="value">{{ clientCount() }}</span>
+  </div>
+</div>
+
+<div class="progress-zone">
+  <span class="label">Taux de comptes actifs : {{ activePercent() | number: '1.0-0' }} %</span>
+  <div class="progress">
+    <div class="bar" [style.width.%]="activePercent()"></div>
+  </div>
+</div>
+
+
+
+<div class="columns">
+  <section>
+    <h2>Derniers inscrits</h2>
+    <table>
+      <thead>
+        <tr><th>Nom</th><th>E-mail</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        @for (u of latestUsers(); track u.id) {
+          <tr>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.createdAt | date: 'dd/MM/yyyy' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+ 
+</div>

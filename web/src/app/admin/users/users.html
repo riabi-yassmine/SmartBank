@@ -1,0 +1,55 @@
+<h1>Gestion des utilisateurs</h1>
+
+<label class="search">
+  Rechercher (nom ou e-mail)
+  <input type="text" placeholder="Ex: yassmine ou @test.tn" [(ngModel)]="search" />
+</label>
+
+@if (message()) {
+  <p [class]="messageIsError() ? 'msg error' : 'msg success'">{{ message() }}</p>
+}
+@if (error()) {
+  <p class="msg error">{{ error() }}</p>
+}
+
+<h2>Utilisateurs ({{ filteredUsers().length }})</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>E-mail</th>
+      <th>Rôle</th>
+      <th>Inscrit le</th>
+      <th>Statut</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (u of filteredUsers(); track u.id) {
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}</td>
+        <td>{{ u.createdAt | date: 'dd/MM/yyyy' }}</td>
+        <td>
+          <span [class]="u.active ? 'badge active' : 'badge inactive'">
+            {{ u.active ? 'Actif' : 'Désactivé' }}
+          </span>
+        </td>
+        <td>
+          @if (u.role === 'ADMIN') {
+            <span class="muted">-</span>
+          } @else {
+            <button type="button" [class]="u.active ? 'danger' : ''" (click)="toggle(u)">
+              {{ u.active ? 'Désactiver' : 'Activer' }}
+            </button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">{{ loading() ? 'Chargement...' : 'Aucun utilisateur trouvé.' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

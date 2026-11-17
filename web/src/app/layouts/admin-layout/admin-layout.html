@@ -1,0 +1,35 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">S</span>
+      <span>SmartBank</span>
+    </div>
+
+    <nav>
+      <a class="nav-item" routerLink="/admin/dashboard" routerLinkActive="active">
+        <span class="ico">◉</span> Tableau de bord
+      </a>
+      <a class="nav-item" routerLink="/admin/users" routerLinkActive="active">
+        <span class="ico">▣</span> Utilisateurs
+      </a>
+            <a class="nav-item" routerLink="/admin/profile" routerLinkActive="active">
+        <span class="ico">◎</span> Mon profil
+      </a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <span class="hello">Espace <strong>administrateur</strong></span>
+      <div class="user-pill">
+        <span class="avatar">{{ auth.currentUser()?.name?.charAt(0) }}</span>
+        <span>{{ auth.currentUser()?.name }}</span>
+        <button type="button" class="secondary" (click)="auth.confirmLogout()">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <router-outlet />
+    </main>
+  </div>
+</div>

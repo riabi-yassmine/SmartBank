@@ -1,0 +1,52 @@
+<h1>Mon profil</h1>
+
+<h2>Informations personnelles</h2>
+@if (user(); as u) {
+  <div class="detail">
+    <div class="row"><span>Nom</span><strong>{{ u.name }}</strong></div>
+    <div class="row"><span>Adresse e-mail</span><strong>{{ u.email }}</strong></div>
+    <div class="row">
+      <span>Rôle</span>
+      <strong>{{ u.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}</strong>
+    </div>
+    <div class="row"><span>Compte créé le</span><strong>{{ u.createdAt | date: 'dd/MM/yyyy' }}</strong></div>
+    <div class="row"><span>Statut</span><strong>{{ u.active ? 'Actif' : 'Désactivé' }}</strong></div>
+  </div>
+}
+
+<h2>Modifier le mot de passe</h2>
+<div class="connect-box">
+  <label>
+    Mot de passe actuel
+    <input type="password" autocomplete="current-password" [(ngModel)]="current" />
+  </label>
+
+  <label>
+    Nouveau mot de passe
+    <input type="password" autocomplete="new-password" [(ngModel)]="next" />
+  </label>
+
+  <ul class="rules">
+    <li [class.ok]="check.length">{{ check.length ? '✓' : '○' }} Au moins {{ minLength }} caractères</li>
+    <li [class.ok]="check.letter">{{ check.letter ? '✓' : '○' }} Au moins une lettre</li>
+    <li [class.ok]="check.digit">{{ check.digit ? '✓' : '○' }} Au moins un chiffre</li>
+  </ul>
+
+  <label>
+    Confirmer le nouveau mot de passe
+    <input type="password" autocomplete="new-password" [(ngModel)]="confirm" (keyup.enter)="submit()" />
+  </label>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  @if (success()) {
+    <p class="success">{{ success() }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" [disabled]="loading()" (click)="submit()">
+      {{ loading() ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </div>
+</div>

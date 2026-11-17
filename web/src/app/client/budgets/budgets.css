@@ -1,0 +1,105 @@
+.month,
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  width: fit-content;
+}
+
+.form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.msg {
+  font-weight: bold;
+}
+
+.msg.error {
+  color: #c0392b;
+}
+
+.msg.success {
+  color: #1e8e3e;
+}
+
+.budget {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  max-width: 640px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.progress {
+  background: #eee;
+  border-radius: 8px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: #1e8e3e;
+}
+
+.budget.WARNING .bar {
+  background: #e67e22;
+}
+
+.budget.DANGER .bar {
+  background: #c0392b;
+}
+
+.budget.WARNING {
+  border-color: #e67e22;
+}
+
+.budget.DANGER {
+  border-color: #c0392b;
+}
+
+.details {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.alert {
+  margin: 8px 0 0;
+  font-weight: bold;
+}
+
+.alert.warning {
+  color: #e67e22;
+}
+
+.alert.danger {
+  color: #c0392b;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.secondary {
+  background: #eee;
+  border: 1px solid #ccc;
+}
+
+button.danger {
+  color: #c0392b;
+}

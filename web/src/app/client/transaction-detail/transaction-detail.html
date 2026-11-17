@@ -1,0 +1,26 @@
+<a routerLink="/client/transactions">&larr; Retour aux transactions</a>
+
+@if (loading()) {
+  <p class="muted">Chargement...</p>
+} @else if (transaction(); as t) {
+  <h1>Détails de la transaction</h1>
+
+  <div class="detail">
+    <div class="row"><span>Référence</span><strong>{{ t.reference }}</strong></div>
+    <div class="row"><span>Libellé</span><strong>{{ t.description }}</strong></div>
+    <div class="row"><span>Date</span><strong>{{ t.date | date: 'dd/MM/yyyy' }}</strong></div>
+    <div class="row">
+      <span>Montant</span>
+      <strong [class]="t.type === 'REVENU' ? 'revenu' : 'depense'">
+        {{ t.type === 'REVENU' ? '+' : '-' }}{{ t.amount | currency: 'TND' }}
+      </strong>
+    </div>
+    <div class="row"><span>Type</span><strong>{{ t.type === 'REVENU' ? 'Revenu' : 'Dépense' }}</strong></div>
+    <div class="row"><span>Catégorie (automatique)</span><strong>{{ t.categoryName }}</strong></div>
+    <div class="row"><span>Compte</span><strong>{{ t.accountName }} · {{ t.maskedNumber }}</strong></div>
+    <div class="row"><span>Banque</span><strong>{{ t.bankName }}</strong></div>
+  </div>
+} @else {
+  <h1>Transaction introuvable</h1>
+  <p class="error">Cette transaction n'existe pas ou vous n'y avez pas accès.</p>
+}

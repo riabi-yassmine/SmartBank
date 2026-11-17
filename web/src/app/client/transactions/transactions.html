@@ -1,0 +1,86 @@
+<div class="header">
+  <h1>Mes transactions</h1>
+  <div class="refresh">
+    <button type="button" (click)="refresh()" [disabled]="refreshing()">
+      {{ refreshing() ? 'Actualisation...' : 'Actualiser' }}
+    </button>
+    @if (lastRefresh()) {
+      <span class="muted">Dernière actualisation : {{ lastRefresh() | date: 'HH:mm:ss' }}</span>
+    }
+  </div>
+</div>
+
+@if (message()) {
+  <p [class]="messageIsError() ? 'msg error' : 'msg success'">{{ message() }}</p>
+}
+
+<h2>Filtres</h2>
+<div class="form">
+  <label>
+    Du
+    <input type="date" [(ngModel)]="filterFrom" />
+  </label>
+
+  <label>
+    Au
+    <input type="date" [(ngModel)]="filterTo" />
+  </label>
+
+  <label>
+    Catégorie
+    <select [(ngModel)]="filterCategory">
+      <option [ngValue]="0">Toutes</option>
+      @for (cat of categories; track cat.id) {
+        <option [ngValue]="cat.id">{{ cat.name }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Type
+    <select [(ngModel)]="filterType">
+      <option value="ALL">Tous</option>
+      <option value="REVENU">Revenu</option>
+      <option value="DEPENSE">Dépense</option>
+    </select>
+  </label>
+
+  <button type="button" class="secondary" (click)="resetFilters()">Réinitialiser</button>
+</div>
+
+<h2>Historique ({{ filteredTransactions().length }})</h2>
+
+@if (accounts().length === 0) {
+  <p>Aucun compte connecté. Connectez un compte dans la page « Comptes » pour voir vos transactions.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Libellé</th>
+        <th>Compte</th>
+        <th>Catégorie</th>
+        <th>Type</th>
+        <th>Montant</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of filteredTransactions(); track t.id) {
+        <tr>
+          <td>{{ t.date | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ t.description }}</td>
+          <td>{{ accountName(t.accountId) }}</td>
+          <td>{{ categoryName(t.categoryId) }}</td>
+          <td>{{ t.type === 'REVENU' ? 'Revenu' : 'Dépense' }}</td>
+          <td [class]="t.type === 'REVENU' ? 'revenu' : 'depense'">
+            {{ t.type === 'REVENU' ? '+' : '-' }}{{ t.amount | currency: 'TND' }}
+          </td>
+          <td><a [routerLink]="['/client/transactions', t.id]">Détails</a></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7">Aucune transaction ne correspond aux filtres.</td></tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,73 @@
+<h1>Mes comptes</h1>
+
+<p class="total">
+  Solde total : <strong>{{ total() | currency: 'TND' }}</strong>
+</p>
+
+@if (message()) {
+  <p class="msg success">{{ message() }}</p>
+}
+
+<div class="cards">
+  @for (acc of accounts(); track acc.id) {
+    <div class="card">
+      <h3>{{ acc.name }}</h3>
+      <span class="type">{{ acc.bankName }}</span>
+      <span class="type">{{ acc.type }} · {{ acc.maskedNumber }}</span>
+      <p class="balance">{{ acc.balance | currency: acc.currency }}</p>
+    </div>
+  } @empty {
+    <p>Aucun compte connecté. Connectez votre premier compte bancaire de démonstration.</p>
+  }
+</div>
+
+<button type="button" class="add-btn" (click)="toggleForm()">
+  {{ showForm() ? 'Fermer' : '+ Connecter un compte' }}
+</button>
+
+@if (showForm()) {
+  <div class="connect-box">
+    <h2>Connecter un compte bancaire fictif</h2>
+    <p class="note">
+      Données fictives uniquement : n'utilisez jamais de vrais identifiants bancaires.
+    </p>
+
+    <h3>1. Choisissez une banque de démonstration</h3>
+    <div class="banks">
+      @for (b of banks(); track b.id) {
+        <button
+          type="button"
+          class="bank"
+          [class.selected]="selectedBankId === b.id"
+          (click)="selectBank(b.id)"
+        >
+          <strong>{{ b.name }}</strong>
+          <span>{{ b.description }}</span>
+        </button>
+      }
+    </div>
+
+    <h3>2. Identifiants de test</h3>
+    <label>
+      Identifiant
+      <input type="text" autocomplete="off" [(ngModel)]="login" />
+    </label>
+
+    <label>
+      Mot de passe
+      <input type="password" autocomplete="new-password" [(ngModel)]="password"
+             (keyup.enter)="connect()" />
+    </label>
+
+    @if (error()) {
+      <p class="msg error">{{ error() }}</p>
+    }
+
+    <div class="actions">
+      <button type="button" [disabled]="loading()" (click)="connect()">
+        {{ loading() ? 'Connexion...' : 'Connecter' }}
+      </button>
+      <button type="button" class="secondary" (click)="toggleForm()">Annuler</button>
+    </div>
+  </div>
+}

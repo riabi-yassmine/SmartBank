@@ -1,0 +1,112 @@
+<div class="header">
+  <div>
+    <h1>Budgets</h1>
+    <p class="page-sub">Définissez des limites et suivez vos dépenses.</p>
+  </div>
+  <label class="month">
+    Mois
+    <input type="month" [(ngModel)]="month" />
+  </label>
+</div>
+
+<!-- Budget global du mois -->
+@if (rows().length > 0) {
+  <div [class]="'panel budget-global ' + global().level">
+    <div class="bg-head">
+      <div>
+        <h3>Budget global du mois</h3>
+        <p class="muted">{{ monthLabel() }}</p>
+      </div>
+      <span class="bg-percent">{{ global().percent | number: '1.0-0' }} % utilisé</span>
+    </div>
+    <div class="progress">
+      <div class="bar" [style.width.%]="globalWidth()"></div>
+    </div>
+    <p class="muted">
+      {{ global().spent | currency: 'TND' }} dépensés sur {{ global().limit | currency: 'TND' }}
+    </p>
+  </div>
+}
+
+<!-- Formulaire -->
+<div class="panel budget-form">
+  <h3>{{ editingId !== null ? 'Modifier le budget' : 'Définir un budget mensuel' }}</h3>
+  <div class="form">
+    <label>
+      Catégorie
+      <select [(ngModel)]="form.categoryId" [disabled]="editingId !== null">
+        @for (cat of categories; track cat.id) {
+          <option [ngValue]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Montant du budget
+      <input type="number" step="0.01" [(ngModel)]="form.amount" />
+    </label>
+
+    <button type="button" (click)="submit()">
+      {{ editingId !== null ? 'Enregistrer' : 'Ajouter' }}
+    </button>
+
+    @if (editingId !== null) {
+      <button type="button" class="secondary" (click)="cancelEdit()">Annuler</button>
+    }
+  </div>
+
+    @if (message()) {
+    <p [class]="messageIsError() ? 'msg error' : 'msg success'">{{ message() }}</p>
+  }
+</div>
+
+<!-- Cartes par catégorie -->
+<div class="budget-grid">
+  @for (r of rows(); track r.budget.id) {
+    <div [class]="'panel bcard ' + r.level">
+      <h3>{{ r.categoryName }}</h3>
+      <p class="muted">{{ description(r.categoryName) }}</p>
+
+      <div class="amounts">
+        <span class="spent">{{ r.spent | currency: 'TND' }}</span>
+        <span class="limit">sur {{ r.budget.amount | currency: 'TND' }}</span>
+      </div>
+
+      <div class="progress">
+        <div class="bar" [style.width.%]="barWidth(r)"></div>
+      </div>
+
+      <div class="foot">
+        <span [class]="'status st-' + r.level">{{ statusLabel(r.level) }}</span>
+        <span>{{ r.percent | number: '1.0-0' }} %</span>
+      </div>
+
+      <p class="muted">
+        {{ r.remaining >= 0 ? 'Reste' : 'Dépassement' }} :
+        {{ (r.remaining >= 0 ? r.remaining : -r.remaining) | currency: 'TND' }}
+      </p>
+
+      <div class="actions">
+        <button type="button" class="secondary" (click)="startEdit(r)">Modifier</button>
+        <button type="button" class="danger" (click)="remove(r)">Supprimer</button>
+      </div>
+    </div>
+  } @empty {
+    <p class="muted">Aucun budget défini pour ce mois.</p>
+  }
+</div>
+
+<!-- Historique des alertes -->
+<h2>Historique des alertes</h2>
+@for (a of history(); track a.id) {
+  <div [class]="a.level === 'DANGER' ? 'banner danger' : 'banner warning'">
+    <strong>{{ a.createdAt | date: 'dd/MM/yyyy HH:mm' }}</strong> :
+    @if (a.level === 'DANGER') {
+      budget « {{ a.categoryName }} » atteint ou dépassé ({{ a.percent | number: '1.0-0' }} %).
+    } @else {
+      80 % du budget « {{ a.categoryName }} » atteint ({{ a.percent | number: '1.0-0' }} %).
+    }
+  </div>
+} @empty {
+  <p class="muted">Aucune alerte pour le moment.</p>
+}

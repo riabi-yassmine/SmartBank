@@ -1,0 +1,50 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">S</span>
+      <span>SmartBank</span>
+    </div>
+
+    <nav>
+      <a class="nav-item" routerLink="/client/dashboard" routerLinkActive="active">
+        <span class="ico">◉</span> Vue d'ensemble
+      </a>
+      <a class="nav-item" routerLink="/client/accounts" routerLinkActive="active">
+        <span class="ico">▣</span> Comptes
+      </a>
+      <a class="nav-item" routerLink="/client/transactions" routerLinkActive="active">
+        <span class="ico">↔</span> Transactions
+      </a>
+      <a class="nav-item" routerLink="/client/budgets" routerLinkActive="active">
+        <span class="ico">▤</span> Budgets
+        @if (alerts().length > 0) {
+          <span class="nav-badge">{{ alerts().length }}</span>
+        }
+      </a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <span class="hello">Bonjour, <strong>{{ auth.currentUser()?.name }}</strong></span>
+      <div class="user-pill">
+        <span class="avatar">{{ auth.currentUser()?.name?.charAt(0) }}</span>
+        <button type="button" class="secondary" (click)="auth.confirmLogout()">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="page">
+      @for (a of alerts(); track a.budget.id) {
+        <div [class]="a.level === 'DANGER' ? 'banner danger' : 'banner warning'">
+          @if (a.level === 'DANGER') {
+            ⛔ Budget « {{ a.categoryName }} » dépassé.
+          } @else {
+            ⚠ Budget « {{ a.categoryName }} » bientôt atteint.
+          }
+        </div>
+      }
+
+      <router-outlet />
+    </main>
+  </div>
+</div>

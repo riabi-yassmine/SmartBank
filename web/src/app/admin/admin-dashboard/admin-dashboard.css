@@ -1,0 +1,86 @@
+.kpis {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.kpi {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.revenu {
+  color: #1e8e3e;
+}
+
+.depense {
+  color: #c0392b;
+}
+
+.warn {
+  color: #e67e22;
+}
+
+.progress-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+.progress {
+  background: #eee;
+  border-radius: 8px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.bar {
+  background: #1e8e3e;
+  height: 100%;
+}
+
+.columns {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.columns section {
+  flex: 1;
+  min-width: 320px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
