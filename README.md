@@ -16,7 +16,8 @@ Elle permet aux utilisateurs de gérer leurs comptes bancaires fictifs, de consu
 - [Architecture du projet](#architecture-du-projet)
 - [Fonctionnalités principales](#fonctionnalités-principales)
 - [Méthodologie de développement](#méthodologie-de-développement)
-- [Sprint 1 – Fonctionnalités réalisées](#sprint-1--fonctionnalités-réalisées)
+- [Sprint 1 – Authentification et gestion financière](#sprint-1--authentification-et-gestion-financière)
+- [Sprint 2 – Tableau de bord et gestion des budgets](#sprint-2--tableau-de-bord-et-gestion-des-budgets)
 - [Installation et exécution](#installation-et-exécution)
 - [Équipe de développement](#équipe-de-développement)
 
@@ -47,18 +48,18 @@ Les principaux objectifs de SmartBank sont :
 
 ## Technologies utilisées
 
-| Composant                 | Technologies        |
-| ------------------------- | ------------------- |
-| Frontend Web              | Angular, TypeScript |
-| Application mobile        | Kotlin              |
-| Backend                   | Java, Spring Boot   |
-| Base de données           | MySQL               |
-| Intelligence artificielle | Python              |
-| Visualisation des données | Power BI            |
-| Conception UI/UX          | Figma               |
-| Modélisation UML          | PlantUML, Draw.io   |
-| Tests API                 | Postman             |
-| Gestion de versions       | Git, GitHub         |
+| Composant | Technologies |
+|---|---|
+| Frontend Web | Angular, TypeScript |
+| Application mobile | Kotlin |
+| Backend | Java, Spring Boot |
+| Base de données | MySQL |
+| Intelligence artificielle | Python |
+| Visualisation des données | Power BI |
+| Conception UI/UX | Figma |
+| Modélisation UML | PlantUML, Draw.io |
+| Tests API | Postman |
+| Gestion de versions | Git, GitHub |
 
 ## Architecture du projet
 
@@ -84,6 +85,8 @@ L'application mobile Android et le module d'intelligence artificielle font parti
 
 - Inscription et authentification.
 - Connexion et déconnexion.
+- Vérification de l'adresse e-mail.
+- Réinitialisation du mot de passe.
 - Gestion des rôles et des autorisations.
 - Sécurisation des accès.
 
@@ -101,7 +104,8 @@ L'application mobile Android et le module d'intelligence artificielle font parti
 - Consultation de tableaux de bord.
 - Visualisation des statistiques financières.
 - Gestion des budgets.
-- Génération d'alertes.
+- Suivi des dépenses par catégorie.
+- Génération d'alertes budgétaires.
 - Prévision du solde à l'aide de l'intelligence artificielle.
 - Détection des transactions inhabituelles.
 
@@ -110,38 +114,75 @@ L'application mobile Android et le module d'intelligence artificielle font parti
 - Authentification sécurisée de l'administrateur.
 - Consultation et recherche des utilisateurs.
 - Activation et désactivation des comptes utilisateurs.
+- Consultation des statistiques globales.
+- Consultation des statistiques des transactions.
+- Gestion du profil administrateur.
 
 ## Méthodologie de développement
 
 Le projet est réalisé selon la méthodologie Agile Scrum et organisé en quatre sprints de deux semaines.
 
-| Sprint   | Objectif principal                                                   |
-| -------- | -------------------------------------------------------------------- |
-| Sprint 1 | Authentification, gestion des utilisateurs, comptes et transactions  |
-| Sprint 2 | Tableaux de bord, statistiques, budgets et alertes                   |
+| Sprint | Objectif principal |
+|---|---|
+| Sprint 1 | Authentification, gestion des utilisateurs, comptes et transactions |
+| Sprint 2 | Tableaux de bord, statistiques, budgets et alertes |
 | Sprint 3 | Développement de l'application mobile Android et intégration Backend |
-| Sprint 4 | Intégration de l'IA, tests et finalisation du projet                 |
+| Sprint 4 | Intégration de l'IA, tests et finalisation du projet |
 
-## Sprint 1 – Fonctionnalités réalisées
+## Sprint 1 – Authentification et gestion financière
 
 Le premier sprint est consacré à la mise en place de l'authentification, de la gestion des accès, des comptes et des transactions.
 
-Les User Stories traitées sont :
+### User Stories
 
-| Référence | Description                                          |
-| --------- | ---------------------------------------------------- |
-| US01      | Inscription d'un utilisateur                         |
-| US02      | Connexion d'un utilisateur                           |
-| US03      | Déconnexion d'un utilisateur                         |
-| US04      | Connexion à un compte bancaire fictif                |
-| US05      | Consultation des transactions                        |
-| US07      | Consultation des détails d'une transaction           |
-| US08      | Actualisation des données du compte                  |
-| US09      | Catégorisation automatique des transactions          |
-| US10      | Filtrage des transactions                            |
-| US28      | Authentification sécurisée de l'administrateur       |
-| US30      | Consultation et recherche des utilisateurs           |
-| US31      | Activation et désactivation des comptes utilisateurs |
+| Référence | Description |
+|---|---|
+| US01 | Inscription d'un utilisateur |
+| US02 | Connexion d'un utilisateur |
+| US03 | Déconnexion d'un utilisateur |
+| US04 | Connexion à un compte bancaire fictif |
+| US05 | Consultation des transactions |
+| US07 | Consultation des détails d'une transaction |
+| US08 | Actualisation des données du compte |
+| US09 | Catégorisation automatique des transactions |
+| US10 | Filtrage des transactions |
+| US28 | Authentification sécurisée de l'administrateur |
+| US30 | Consultation et recherche des utilisateurs |
+| US31 | Activation et désactivation des comptes utilisateurs |
+
+## Sprint 2 – Tableau de bord et gestion des budgets
+
+Le deuxième sprint est consacré à l'analyse financière, à la visualisation des données et à la gestion des budgets.
+
+### 1. Tableau de bord financier
+
+| Référence | Description |
+|---|---|
+| US11 | Consultation du solde total des comptes |
+| US12 | Consultation des revenus et dépenses mensuels |
+| US13 | Visualisation des dépenses par catégorie |
+
+### 2. Gestion des budgets
+
+| Référence | Description |
+|---|---|
+| US14 | Définition d'un budget mensuel par catégorie |
+| US15 | Suivi du montant dépensé et du montant restant |
+| US16 | Génération d'alertes lorsque 80 % et 100 % du budget sont atteints |
+
+### 3. Administration
+
+| Référence | Description |
+|---|---|
+| US29 | Consultation du tableau de bord administrateur |
+| US32 | Consultation des statistiques des transactions |
+| US34 | Consultation et modification du profil administrateur et du mot de passe |
+
+### Objectif du Sprint 2
+
+Ce sprint vise à fournir aux utilisateurs une meilleure visibilité sur leur situation financière et à les aider à contrôler leurs dépenses grâce aux budgets et aux alertes.
+
+Les fonctionnalités sont soumises aux tests et à la validation de leurs critères d'acceptation.
 
 ## Installation et exécution
 
@@ -159,7 +200,7 @@ Avant de lancer le projet, les outils suivants doivent être installés :
 ### 1. Cloner le dépôt GitHub
 
 ```bash
-git clone URL_DU_DEPOT_GITHUB
+git clone https://github.com/riabi-yassmine/SmartBank.git
 cd SmartBank
 ```
 
@@ -193,17 +234,19 @@ Ouvrir le dossier `backend` dans un environnement de développement compatible a
 
 Configurer la connexion à la base de données MySQL dans le fichier de configuration approprié.
 
-Lancer ensuite l'application Spring Boot.
+Configurer les paramètres sensibles dans un fichier local non versionné.
 
-**Remarque :** Les paramètres de connexion à la base de données et les commandes exactes de lancement dépendent de la configuration actuelle du projet.
+Depuis le dossier `backend`, lancer :
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+**Remarque :** Les paramètres de connexion à la base de données et les secrets doivent être configurés localement avant le lancement.
 
 ## Équipe de développement
-
-Projet réalisé par :
 
 - **Yassmine RIABI**
 - **Ameni OUESLETI**
 
-**Année universitaire : 2026–2027**
-
-Projet d'intégration académique.
+Projet académique – SmartBank
