@@ -1,4 +1,4 @@
-package com.smartbank.backend;
+package com.smartbank.backend.controller;
 
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;

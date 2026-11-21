@@ -35,6 +35,9 @@ public class User {
     @Column(nullable = false)
     private boolean active = true;
 
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = true;
+
     @Column(name = "created_at", nullable = false)
     private LocalDate createdAt = LocalDate.now();
 

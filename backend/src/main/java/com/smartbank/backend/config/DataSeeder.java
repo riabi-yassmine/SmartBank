@@ -6,12 +6,15 @@ import com.smartbank.backend.service.CategorizationService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.core.annotation.Order;
+
 @Order(1)
+@Profile("dev")
 @Component
 public class DataSeeder implements CommandLineRunner {
 

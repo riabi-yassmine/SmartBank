@@ -1,6 +1,5 @@
-package com.smartbank.backend;
+package com.smartbank.backend.security;
 
-import com.smartbank.backend.security.JwtUserConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,8 +30,13 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/error", "/api/health",
-                            "/api/auth/register", "/api/auth/login").permitAll()
+                    .requestMatchers(
+                            "/api/auth/register",
+                            "/api/auth/login",
+                            "/api/auth/verify-email",
+                            "/api/auth/forgot-password",
+                            "/api/auth/reset-password"
+                    ).permitAll()
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth
