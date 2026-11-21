@@ -64,7 +64,10 @@ export class AuthService {
           acceptCgu,
         })
       );
-      return { success: true, message: 'Compte créé avec succès. Vous pouvez vous connecter.' };
+      return {
+        success: true,
+        message: 'Compte créé avec succès ! Consultez votre boîte e-mail pour vérifier votre adresse avant de vous connecter.'
+      };
     } catch (err) {
       return { success: false, message: this.errorMessage(err) };
     }
@@ -86,16 +89,51 @@ export class AuthService {
     return this.currentUser()?.role === 'ADMIN' ? '/admin' : '/client';
   }
 
-  // ----- Temporaire : pas encore d'API correspondante -----
-  requestPasswordReset(_email: string): { exists: boolean; code?: string } {
-    return { exists: false };
-  }
+  
+async requestPasswordReset(email: string): Promise<AuthResult> {
+  try {
+    const res = await firstValueFrom(
+      this.http.post<{ message: string }>(
+        `${API_URL}/auth/forgot-password`,
+        { email: email.trim() }
+      )
+    );
 
-  resetPassword(_email: string, _code: string, _newPassword: string): AuthResult {
-    return { success: false, message: PENDING_MESSAGE };
+    return {
+      success: true,
+      message: res.message
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: this.errorMessage(err)
+    };
   }
+}
 
-    // US34 : changer le mot de passe de l'utilisateur connecté
+async resetPassword(token: string, newPassword: string): Promise<AuthResult> {
+  try {
+    const res = await firstValueFrom(
+      this.http.post<{ message: string }>(
+        `${API_URL}/auth/reset-password`,
+        { token, newPassword }
+      )
+    );
+
+    return {
+      success: true,
+      message: res.message
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: this.errorMessage(err)
+    };
+  }
+}
+
+
+  // US34 : changer le mot de passe de l'utilisateur connecté
   async changePassword(currentPassword: string, newPassword: string): Promise<AuthResult> {
     try {
       const res = await firstValueFrom(
