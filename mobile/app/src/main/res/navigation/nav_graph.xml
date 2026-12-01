@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment android:id="@+id/loginFragment" android:name="com.smartbank.app.ui.auth.LoginFragment" android:label="@string/title_login" />
+    <fragment android:id="@+id/registerFragment" android:name="com.smartbank.app.ui.auth.RegisterFragment" android:label="@string/title_register" />
+
+    <fragment android:id="@+id/dashboardFragment" android:name="com.smartbank.app.ui.dashboard.DashboardFragment" android:label="@string/title_dashboard" />
+    <fragment android:id="@+id/accountsFragment" android:name="com.smartbank.app.ui.accounts.AccountsFragment" android:label="@string/title_accounts" />
+    <fragment android:id="@+id/transactionsFragment" android:name="com.smartbank.app.ui.transactions.TransactionsFragment" android:label="@string/title_transactions" />
+    <fragment android:id="@+id/budgetsFragment" android:name="com.smartbank.app.ui.budgets.BudgetsFragment" android:label="@string/title_budgets" />
+    <fragment android:id="@+id/alertsFragment" android:name="com.smartbank.app.ui.alerts.AlertsFragment" android:label="@string/title_alerts" />
+</navigation>

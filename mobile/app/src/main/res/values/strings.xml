@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">SmartBank</string>
+    <string name="title_login">Connexion</string>
+    <string name="title_register">Inscription</string>
+    <string name="title_dashboard">Accueil</string>
+    <string name="title_accounts">Comptes</string>
+    <string name="title_transactions">Transactions</string>
+    <string name="title_budgets">Budgets</string>
+    <string name="title_alerts">Alertes &amp; IA</string>
+    <string name="logout">Se déconnecter</string>
+</resources>
