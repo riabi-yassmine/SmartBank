@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8080/api/studyResources
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: student1@gmail.com
+    password: student123
+order: 2000

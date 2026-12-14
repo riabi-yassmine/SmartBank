@@ -1,3 +1,4 @@
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,7 +17,7 @@ android {
         versionName = "1.0"
 
 
-        buildConfigField("String", "BASE_URL", "\"http://172.16.21.62:8081/api/\"")
+        buildConfigField("String", "BASE_URL", "\"http://192.168.0.2:8081/api/\"")
     }
 
     buildFeatures {

@@ -1,0 +1,10 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8080/api/studyResources
+method: POST
+auth:
+  type: basic
+  credentials:
+    username: student1@iset.tn
+    password: student1123!
+order: 3000

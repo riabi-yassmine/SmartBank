@@ -35,7 +35,8 @@ public class SecurityConfig {
                             "/api/auth/login",
                             "/api/auth/verify-email",
                             "/api/auth/forgot-password",
-                            "/api/auth/reset-password"
+                            "/api/auth/reset-password",
+                            "/api/health"
                     ).permitAll()
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated())

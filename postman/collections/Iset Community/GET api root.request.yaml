@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8080
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: admin@iset.tn
+    password: Admin123!
+examples: .resources/GET api root.resources/examples
+order: 1000
