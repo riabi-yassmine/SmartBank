@@ -276,6 +276,8 @@ td { padding: 12px; border-top: 1px solid var(--border); font-size: 0.88rem; }
 .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
 .badge.active { background: #e3f4ee; color: var(--green); }
 .badge.inactive { background: #fceeee; color: var(--red); }
+/* US26 : alerte IA, jamais présentée comme une fraude */
+.badge.review { background: #fff6e8; color: var(--orange); margin-left: 6px; white-space: nowrap; }
 
 .search { width: 340px; max-width: 100%; margin-bottom: 8px; }
 .month { width: fit-content; margin: 12px 0; }

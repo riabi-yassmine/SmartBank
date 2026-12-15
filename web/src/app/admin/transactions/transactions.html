@@ -1,0 +1,107 @@
+<h1>Suivi des transactions</h1>
+<p class="muted">Consultation seule : l'administrateur ne peut ni modifier les soldes ni supprimer l'historique.</p>
+
+<div class="kpis">
+  <div class="kpi">
+    <span class="label">Transactions trouvées</span>
+    <span class="value">{{ result()?.totalElements ?? 0 }}</span>
+  </div>
+  <div class="kpi">
+    <span class="label">Signalées par l'IA (à vérifier)</span>
+    <span class="value warn">{{ suspiciousCount() }}</span>
+    <button type="button" class="secondary small" (click)="showSuspicious()">Voir la liste</button>
+  </div>
+</div>
+
+<form class="filters" (ngSubmit)="search()">
+  <label>Du <input type="date" name="from" [(ngModel)]="from" /></label>
+  <label>Au <input type="date" name="to" [(ngModel)]="to" /></label>
+  <label>
+    Type
+    <select name="type" [(ngModel)]="type">
+      <option value="">Tous</option>
+      <option value="REVENU">Revenu</option>
+      <option value="DEPENSE">Dépense</option>
+    </select>
+  </label>
+  <label>Utilisateur <input type="text" name="user" placeholder="Nom ou e-mail" [(ngModel)]="user" /></label>
+  <label class="check">
+    <input type="checkbox" name="suspicious" [(ngModel)]="suspiciousOnly" /> Suspectes uniquement
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="loading()">Filtrer</button>
+    <button type="button" class="secondary" (click)="reset()">Réinitialiser</button>
+    <button type="button" class="secondary" [disabled]="analyzing()" (click)="analyze()">
+      {{ analyzing() ? 'Analyse en cours...' : "Relancer l'analyse IA" }}
+    </button>
+  </div>
+</form>
+
+@if (message()) {
+  <p class="msg success">{{ message() }}</p>
+}
+@if (error()) {
+  <p class="msg error">{{ error() }}</p>
+}
+
+<table class="tx-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Utilisateur</th>
+      <th>Compte</th>
+      <th>Libellé</th>
+      <th class="right">Montant</th>
+      <th>Alerte IA</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (t of result()?.items ?? []; track t.id) {
+      <tr>
+        <td class="nowrap">{{ t.date | date: 'dd/MM/yyyy' }}<br /><span class="muted">{{ t.reference }}</span></td>
+        <td>
+          @if (t.userName) {
+            {{ t.userName }}<br /><span class="muted">{{ t.userEmail }}</span>
+          } @else {
+            <span class="muted">Compte non connecté</span>
+          }
+        </td>
+        <td>{{ t.bankName }}<br /><span class="muted nowrap">{{ t.maskedNumber }}</span></td>
+        <td>
+          {{ t.description }}<br />
+          <span class="muted">{{ t.categoryName }}@if (!t.synced) { · pas encore récupérée }</span>
+        </td>
+        <td [class]="t.type === 'REVENU' ? 'amount in right nowrap' : 'amount out right nowrap'"
+            [title]="t.type === 'REVENU' ? 'Revenu' : 'Dépense'">
+          {{ t.type === 'REVENU' ? '+' : '−' }}{{ t.amount | number: '1.2-2' }} TND
+        </td>
+        <td>
+          @if (t.suspicious) {
+            <span class="badge review">À vérifier</span>
+            <div class="reason">{{ t.anomalyReason }}</div>
+          } @else {
+            <span class="muted">-</span>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">{{ loading() ? 'Chargement...' : 'Aucune transaction ne correspond aux filtres.' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+@if (result(); as r) {
+  @if (r.totalPages > 1) {
+    <div class="pager">
+      <button type="button" class="secondary" [disabled]="r.page === 0 || loading()" (click)="previous()">Précédent</button>
+      <span>Page {{ r.page + 1 }} / {{ r.totalPages }}</span>
+      <button type="button" class="secondary" [disabled]="r.page + 1 >= r.totalPages || loading()" (click)="next()">Suivant</button>
+    </div>
+  }
+}
+
+<p class="muted note">
+  Les transactions signalées sont des alertes indicatives produites par le module IA : elles ne constituent pas une confirmation de fraude.
+</p>

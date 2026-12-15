@@ -62,10 +62,10 @@ export const routes: Routes = [
           import('./client/budgets/budgets').then(m => m.Budgets),
       },
       {
-  path: 'forecast',
-  loadComponent: () =>
-    import('./client/forecast/forecast').then(m => m.Forecast),
-},
+        path: 'forecast',
+        loadComponent: () =>
+          import('./client/forecast/forecast').then(m => m.Forecast),
+      },
     ],
   },
 
@@ -87,6 +87,11 @@ export const routes: Routes = [
         path: 'users',
         loadComponent: () =>
           import('./admin/users/users').then(m => m.Users),
+      },
+      {
+        path: 'transactions',
+        loadComponent: () =>
+          import('./admin/transactions/transactions').then(m => m.AdminTransactions),
       },
       {
         path: 'profile',

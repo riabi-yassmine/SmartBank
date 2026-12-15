@@ -94,7 +94,7 @@ public class AdminDashboardService {
                 activePercent, connectedAccounts,
                 txs.size(), incomeCount, txs.size() - incomeCount,
                 totalIncome, totalExpenses, average,
-                0L, // transactions suspectes : branchées sur l'IA au Sprint 4
+                transactionRepository.countBySuspiciousTrue(), // US33 : signalées par l'IA
                 latestUsers, byCategory, byMonth);
     }
 

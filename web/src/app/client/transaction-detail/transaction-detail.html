@@ -19,6 +19,13 @@
     <div class="row"><span>Catégorie (automatique)</span><strong>{{ t.categoryName }}</strong></div>
     <div class="row"><span>Compte</span><strong>{{ t.accountName }} · {{ t.maskedNumber }}</strong></div>
     <div class="row"><span>Banque</span><strong>{{ t.bankName }}</strong></div>
+    @if (t.suspicious) {
+      <div class="row">
+        <span>Alerte IA <span class="badge review">À vérifier</span></span>
+        <strong>{{ t.anomalyReason }}</strong>
+      </div>
+      <p class="muted">Cette alerte est indicative : elle ne constitue pas une confirmation de fraude.</p>
+    }
   </div>
 } @else {
   <h1>Transaction introuvable</h1>

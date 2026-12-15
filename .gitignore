@@ -20,6 +20,14 @@ build/
 !.env.example
 application-local.properties
 
+# Python (module IA)
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Copies locales
+web-backup/
+
 # Logs
 *.log
 

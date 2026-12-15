@@ -1,4 +1,3 @@
-
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -29,13 +28,10 @@ export interface ForecastSummary {
 export class ForecastService {
   private http = inject(HttpClient);
 
-  async load(): Promise<ForecastSummary | null> {
-    try {
-      return await firstValueFrom(
-        this.http.get<ForecastSummary>(`${API_URL}/forecast`)
-      );
-    } catch {
-      return null;
-    }
+  // Lève une HttpErrorResponse en cas d'échec : la page affiche le message du backend.
+  load(): Promise<ForecastSummary> {
+    return firstValueFrom(
+      this.http.get<ForecastSummary>(`${API_URL}/forecast`)
+    );
   }
 }

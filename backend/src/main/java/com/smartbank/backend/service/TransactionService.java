@@ -23,13 +23,16 @@ public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
     private final BudgetService budgetService;
+    private final AnomalyService anomalyService;
 
     public TransactionService(TransactionRepository transactionRepository,
                               AccountRepository accountRepository,
-                              BudgetService budgetService) {
+                              BudgetService budgetService,
+                              AnomalyService anomalyService) {
         this.transactionRepository = transactionRepository;
         this.accountRepository = accountRepository;
         this.budgetService = budgetService;
+        this.anomalyService = anomalyService;
     }
 
     // US05 + US10
@@ -76,6 +79,9 @@ public class TransactionService {
 
         // US16 : les nouvelles dépenses peuvent déclencher des alertes de budget
         budgetService.evaluateAlerts(userId);
+
+        // US25 : les nouvelles transactions sont analysées par le module IA
+        anomalyService.analyzeUser(userId);
 
         int count = pending.size();
         String message = count > 0

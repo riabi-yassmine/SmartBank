@@ -21,15 +21,18 @@ public class AccountService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final BudgetService budgetService;
+    private final AnomalyService anomalyService;
 
     public AccountService(AccountRepository accountRepository,
                           UserRepository userRepository,
                           PasswordEncoder passwordEncoder,
-                          BudgetService budgetService) {
+                          BudgetService budgetService,
+                          AnomalyService anomalyService) {
         this.accountRepository = accountRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.budgetService = budgetService;
+        this.anomalyService = anomalyService;
     }
 
     // Comptes de l'utilisateur connecté uniquement
@@ -65,6 +68,7 @@ public class AccountService {
 
         // US16 : les dépenses du compte connecté peuvent atteindre des budgets
         budgetService.evaluateAlerts(userId);
+        anomalyService.analyzeUser(userId); // US25 : analyse IA du compte connecté
 
         return AccountDto.from(account);
     }

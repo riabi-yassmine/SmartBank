@@ -12,5 +12,8 @@ data class BankTransaction(
     val amount: Double,
     val type: String,
     @SerializedName("categoryName") val category: String,
-    val description: String?
+    val description: String?,
+    // US25 : alerte IA « à vérifier » (jamais une confirmation de fraude)
+    val suspicious: Boolean = false,
+    val anomalyReason: String? = null
 )

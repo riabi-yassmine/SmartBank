@@ -17,7 +17,9 @@ public record TransactionDto(
         LocalDate date,
         String description,
         Long categoryId,
-        String categoryName
+        String categoryName,
+        boolean suspicious,
+        String anomalyReason
 ) {
     public static TransactionDto from(Transaction t) {
         return new TransactionDto(
@@ -32,6 +34,8 @@ public record TransactionDto(
                 t.getDate(),
                 t.getDescription(),
                 t.getCategory().getId(),
-                t.getCategory().getName());
+                t.getCategory().getName(),
+                t.isSuspicious(),
+                t.getAnomalyReason());
     }
 }

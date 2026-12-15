@@ -44,4 +44,14 @@ public class Transaction {
     // false = transaction « côté banque » pas encore récupérée (US08 : Actualiser)
     @Column(nullable = false)
     private boolean synced = true;
+
+    // US25 : résultat de l'analyse IA (alerte « à vérifier », jamais une confirmation de fraude)
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean suspicious = false;
+
+    @Column(name = "anomaly_score")
+    private Double anomalyScore;
+
+    @Column(name = "anomaly_reason")
+    private String anomalyReason;
 }

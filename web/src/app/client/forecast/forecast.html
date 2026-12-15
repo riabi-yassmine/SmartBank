@@ -1,8 +1,8 @@
 
 <div class="forecast-container">
   <div class="page-header">
-    <h1>Prévision du solde</h1>
-    <p>Estimation de l'évolution de vos soldes pour les trois prochains mois.</p>
+    <h1>Prévisions et alertes IA</h1>
+    <p>Prévision indicative du solde, transactions inhabituelles à vérifier et analyse de vos dépenses.</p>
   </div>
 
   @if (loading()) {
@@ -33,7 +33,7 @@
       <div class="forecast-cards">
         @for (point of data.forecasts; track point.month) {
           <div class="forecast-card">
-            <span class="month">{{ point.month }}</span>
+            <span class="month">{{ monthLabel(point.month) }}</span>
             <h3>{{ point.predictedBalance | number:'1.2-2' }} TND</h3>
             <span class="description">Solde prévisionnel</span>
           </div>
@@ -104,4 +104,142 @@
       </div>
     }
   }
+
+  <!-- US26 : transactions inhabituelles à vérifier -->
+  <section class="panel ai-section">
+    <h2>Transactions à vérifier</h2>
+
+    @if (anomaliesError()) {
+      <div class="error-message">
+        {{ anomaliesError() }}
+        <button (click)="loadAnomalies()">Réessayer</button>
+      </div>
+    }
+
+    @if (anomalies(); as report) {
+      <div class="notice">
+        <strong>Alertes à vérifier</strong>
+        <p>{{ report.notice }}</p>
+      </div>
+
+      @if (report.transactions.length === 0) {
+        <p class="muted">Aucune transaction inhabituelle détectée.</p>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Catégorie</th>
+              <th>Montant</th>
+              <th>Pourquoi cette alerte ?</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of report.transactions; track t.id) {
+              <tr>
+                <td>{{ t.date | date:'dd/MM/yyyy' }}</td>
+                <td>
+                  <a [routerLink]="['/client/transactions', t.id]">{{ t.description }}</a>
+                  <span class="badge review">À vérifier</span>
+                </td>
+                <td>{{ t.categoryName }}</td>
+                <td>{{ t.amount | number:'1.2-2' }} TND</td>
+                <td class="reason">{{ t.anomalyReason }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <h3 class="sub-title">Qualité du modèle de détection</h3>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span>Précision</span>
+          <h3>{{ report.precision !== null ? (report.precision | percent:'1.1-1') : 'Non disponible' }}</h3>
+          <small>Alertes correctes parmi les alertes émises</small>
+        </div>
+        <div class="metric-card">
+          <span>Rappel</span>
+          <h3>{{ report.recall !== null ? (report.recall | percent:'1.1-1') : 'Non disponible' }}</h3>
+          <small>Anomalies détectées parmi les anomalies connues</small>
+        </div>
+        <div class="metric-card">
+          <span>F1</span>
+          <h3>{{ report.f1 !== null ? (report.f1 | percent:'1.1-1') : 'Non disponible' }}</h3>
+          <small>Moyenne harmonique précision / rappel</small>
+        </div>
+      </div>
+      <p class="evaluation-notice">
+        {{ report.evaluationNotice }}
+        @if (report.method) { Méthode : {{ report.method }}. }
+      </p>
+    }
+  </section>
+
+  <!-- CDC §6 : analyse des habitudes et recommandations -->
+  <section class="panel ai-section">
+    <h2>Analyse de vos habitudes de dépenses</h2>
+
+    @if (insightsError()) {
+      <div class="error-message">
+        {{ insightsError() }}
+        <button (click)="loadInsights()">Réessayer</button>
+      </div>
+    }
+
+    @if (insights(); as data) {
+      <p class="muted">Période analysée : {{ data.period }} ({{ data.monthsAnalyzed }} mois)</p>
+
+      @if (data.monthsAnalyzed > 0) {
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span>Revenus mensuels moyens</span>
+            <h3>{{ data.monthlyIncome | number:'1.2-2' }} TND</h3>
+          </div>
+          <div class="metric-card">
+            <span>Dépenses mensuelles moyennes</span>
+            <h3>{{ data.monthlyExpenses | number:'1.2-2' }} TND</h3>
+          </div>
+          <div class="metric-card">
+            <span>Taux d'épargne</span>
+            <h3>{{ data.savingsRate !== null ? (data.savingsRate | number:'1.1-1') + ' %' : 'Non disponible' }}</h3>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Catégorie</th>
+              <th>Moyenne / mois</th>
+              <th>Part des dépenses</th>
+              <th>Mois dernier</th>
+              <th>Évolution</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of data.categories; track c.category) {
+              <tr>
+                <td>{{ c.category }}</td>
+                <td>{{ c.monthlyAverage | number:'1.2-2' }} TND</td>
+                <td>{{ c.share | number:'1.1-1' }} %</td>
+                <td>{{ c.lastMonth | number:'1.2-2' }} TND</td>
+                <td [class]="c.changePercent !== null && c.changePercent > 0 ? 'trend up' : 'trend'">
+                  {{ c.changePercent !== null ? (c.changePercent > 0 ? '+' : '') + (c.changePercent | number:'1.1-1') + ' %' : '-' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <h3 class="sub-title">Recommandations</h3>
+      <ul class="tips">
+        @for (tip of data.recommendations; track tip) {
+          <li>{{ tip }}</li>
+        }
+      </ul>
+      <p class="evaluation-notice">{{ data.notice }}</p>
+    }
+  </section>
 </div>
