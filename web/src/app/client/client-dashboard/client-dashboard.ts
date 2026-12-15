@@ -35,7 +35,7 @@ export class ClientDashboard implements OnDestroy {
   private categoryService = inject(CategoryService);
   private dashboardService = inject(DashboardService);
 
-  readonly colors = ['#167D8D', '#E3A64F', '#6B87C5', '#A8C9C0', '#C8812E', '#B07AA1', '#8FB8DE', '#7FA38B'];
+  readonly colors = ['#4F46E5', '#FF7A1A', '#22C3E6', '#34D399', '#F472B6', '#FBBF24', '#A78BFA', '#60A5FA'];
   private readonly monthNames = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
   private categories = this.categoryService.getCategories();
 
@@ -135,13 +135,15 @@ export class ClientDashboard implements OnDestroy {
             {
               data: data.map(d => d.amount),
               backgroundColor: data.map((_, i) => this.colors[i % this.colors.length]),
-              borderWidth: 0,
+              borderWidth: 4,
+              borderColor: '#ffffff',
+              borderRadius: 8,
             },
           ],
         },
         options: {
           maintainAspectRatio: false,
-          cutout: '68%',
+          cutout: '62%',
           plugins: { legend: { display: false } },
         },
         plugins: [
@@ -153,10 +155,10 @@ export class ClientDashboard implements OnDestroy {
               const y = (chartArea.top + chartArea.bottom) / 2;
               ctx.save();
               ctx.textAlign = 'center';
-              ctx.fillStyle = '#12263A';
+              ctx.fillStyle = '#1E1B4B';
               ctx.font = 'bold 20px Segoe UI, Arial, sans-serif';
               ctx.fillText(Math.round(total).toString(), x, y);
-              ctx.fillStyle = '#6B7C8F';
+              ctx.fillStyle = '#6B7280';
               ctx.font = '12px Segoe UI, Arial, sans-serif';
               ctx.fillText('DT', x, y + 18);
               ctx.restore();
@@ -181,10 +183,14 @@ export class ClientDashboard implements OnDestroy {
           datasets: [
             {
               data: points.map(p => p.balance),
-              borderColor: '#167D8D',
-              backgroundColor: '#167D8D',
-              tension: 0.3,
+              borderColor: '#FF7A1A',
+              backgroundColor: '#FF7A1A',
+              borderWidth: 3,
+              tension: 0.45,
               pointRadius: 4,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#4338CA',
+              pointBorderWidth: 2,
               fill: false,
             },
           ],

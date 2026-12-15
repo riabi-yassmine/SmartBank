@@ -19,6 +19,7 @@
                 layout="@layout/view_month_nav" />
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/SmartBank.Card.Hero"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp">
@@ -27,18 +28,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Solde total de mes comptes" />
+                        android:text="Solde total de mes comptes"
+                        android:textColor="#DDE0FF" />
 
                     <TextView
                         android:id="@+id/tv_total_balance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/primary"
+                        android:textColor="@android:color/white"
                         android:textSize="28sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -71,7 +73,7 @@
                             android:id="@+id/tv_income"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#2E7D32"
+                            android:textColor="@color/income"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -97,7 +99,7 @@
                             android:id="@+id/tv_expense"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#C62828"
+                            android:textColor="@color/expense"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

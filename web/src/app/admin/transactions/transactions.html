@@ -14,23 +14,29 @@
 </div>
 
 <form class="filters" (ngSubmit)="search()">
-  <label>Du <input type="date" name="from" [(ngModel)]="from" /></label>
-  <label>Au <input type="date" name="to" [(ngModel)]="to" /></label>
-  <label>
-    Type
-    <select name="type" [(ngModel)]="type">
-      <option value="">Tous</option>
-      <option value="REVENU">Revenu</option>
-      <option value="DEPENSE">Dépense</option>
-    </select>
-  </label>
-  <label>Utilisateur <input type="text" name="user" placeholder="Nom ou e-mail" [(ngModel)]="user" /></label>
-  <label class="check">
-    <input type="checkbox" name="suspicious" [(ngModel)]="suspiciousOnly" /> Suspectes uniquement
-  </label>
-  <div class="actions">
+  <div class="filter-bar">
+    <label class="field date">Du
+      <input type="date" name="from" [max]="to || today" [(ngModel)]="from" (ngModelChange)="onFromChange()" />
+    </label>
+    <label class="field date">Au
+      <input type="date" name="to" [min]="from" [max]="today" [(ngModel)]="to" (ngModelChange)="onToChange()" />
+    </label>
+    <label class="field">
+      Type
+      <select name="type" [(ngModel)]="type">
+        <option value="">Tous</option>
+        <option value="REVENU">Revenu</option>
+        <option value="DEPENSE">Dépense</option>
+      </select>
+    </label>
+    <label class="field grow">Utilisateur <input type="text" name="user" placeholder="Nom ou e-mail" [(ngModel)]="user" /></label>
     <button type="submit" [disabled]="loading()">Filtrer</button>
     <button type="button" class="secondary" (click)="reset()">Réinitialiser</button>
+  </div>
+  <div class="filter-extra">
+    <label class="check">
+      <input type="checkbox" name="suspicious" [(ngModel)]="suspiciousOnly" /> Suspectes uniquement
+    </label>
     <button type="button" class="secondary" [disabled]="analyzing()" (click)="analyze()">
       {{ analyzing() ? 'Analyse en cours...' : "Relancer l'analyse IA" }}
     </button>

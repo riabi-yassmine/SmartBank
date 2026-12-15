@@ -1,28 +1,43 @@
 .filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-end;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
   margin: 16px 0;
 }
 
-.filters label {
+/* Filtres et boutons sur une seule ligne */
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.filter-bar .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.85rem;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex: 1 1 0;
+  min-width: 0;
 }
-
-.filters label.check {
+.filter-bar .field.grow { flex: 1.4 1 0; }
+.filter-bar .field.date { flex: 0 0 150px; }
+.filter-bar .field input,
+.filter-bar .field select { width: 100%; }
+.filter-extra .check {
   flex-direction: row;
   align-items: center;
   gap: 6px;
-  padding-bottom: 10px;
+  white-space: nowrap;
+  height: 41px;
 }
+.filter-bar button { height: 41px; white-space: nowrap; }
+.filter-extra { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
 
-.actions {
-  display: flex;
-  gap: 8px;
+@media (max-width: 1000px) {
+  .filter-bar { flex-wrap: wrap; }
+  .filter-bar .field { flex: 1 1 calc(50% - 12px); }
 }
 
 .small {

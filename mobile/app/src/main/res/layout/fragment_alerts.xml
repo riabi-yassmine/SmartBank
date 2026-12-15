@@ -10,13 +10,13 @@
 
             <!-- US27 : prévision du solde -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Prévision du solde" android:textSize="18sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tv_forecast_notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="#FFF6E8" android:padding="8dp" android:text="Estimation indicative" android:textColor="#9A5B00" android:textSize="12sp" />
+            <TextView android:id="@+id/tv_forecast_notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="@color/accent_soft" android:padding="8dp" android:text="Estimation indicative" android:textColor="@color/warning_text" android:textSize="12sp" />
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_forecast" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             <TextView android:id="@+id/tv_forecast_quality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
 
             <!-- US27 : transactions inhabituelles à vérifier -->
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Transactions à vérifier (IA)" android:textSize="18sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tv_anomaly_notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="#FFF6E8" android:padding="8dp" android:textColor="#9A5B00" android:textSize="12sp" />
+            <TextView android:id="@+id/tv_anomaly_notice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="@color/accent_soft" android:padding="8dp" android:textColor="@color/warning_text" android:textSize="12sp" />
             <TextView android:id="@+id/tv_no_anomalies" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Aucune transaction inhabituelle détectée." android:visibility="gone" />
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_anomalies" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             <TextView android:id="@+id/tv_anomaly_quality" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />

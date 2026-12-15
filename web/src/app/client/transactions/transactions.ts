@@ -80,7 +80,31 @@ export class Transactions {
     this.refreshing.set(false);
   }
 
+  // La date de fin ne peut pas précéder la date de début (et inversement)
+  dateHint = signal('');
+
+  setFrom(value: string): void {
+    this.filterFrom.set(value);
+    if (value && this.filterTo() && this.filterTo() < value) {
+      this.filterTo.set(value);
+      this.dateHint.set('La date de fin a été ajustée : elle ne peut pas précéder la date de début.');
+    } else {
+      this.dateHint.set('');
+    }
+  }
+
+  setTo(value: string): void {
+    if (value && this.filterFrom() && value < this.filterFrom()) {
+      this.filterTo.set(this.filterFrom());
+      this.dateHint.set('La date de fin ne peut pas précéder la date de début.');
+    } else {
+      this.filterTo.set(value);
+      this.dateHint.set('');
+    }
+  }
+
   resetFilters(): void {
+    this.dateHint.set('');
     this.filterFrom.set('');
     this.filterTo.set('');
     this.filterCategory.set(0);

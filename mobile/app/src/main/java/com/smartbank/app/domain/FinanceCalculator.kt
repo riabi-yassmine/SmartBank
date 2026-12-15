@@ -23,13 +23,13 @@ data class BudgetStatus(
     val level: BudgetLevel
 )
 
-enum class Period { ALL, THIS_MONTH, LAST_3_MONTHS }
-
+/** Mêmes filtres que le Web (US10) : période Du / Au, catégorie, type, plus une recherche texte. */
 data class TransactionFilter(
     val query: String = "",
     val category: String? = null,   // null = toutes
     val type: String? = null,       // null = tous
-    val period: Period = Period.ALL
+    val from: String? = null,       // AAAA-MM-JJ inclus, null = pas de borne
+    val to: String? = null          // AAAA-MM-JJ inclus, toujours >= from
 )
 
 /**
@@ -79,24 +79,17 @@ object FinanceCalculator {
     /** Filtres dynamiques : texte, catégorie, type et période. */
     fun applyFilter(
         txs: List<BankTransaction>,
-        filter: TransactionFilter,
-        now: YearMonth = YearMonth.now()
-    ): List<BankTransaction> {
-        val currentMonth = now.toString()
-        val threeMonthsAgo = now.minusMonths(2).toString()
-
-        return txs.filter { t ->
+        filter: TransactionFilter
+    ): List<BankTransaction> =
+        txs.filter { t ->
+            val day = t.date.take(10)
             val matchesText = filter.query.isBlank() ||
                 (t.description ?: "").contains(filter.query, ignoreCase = true) ||
                 t.category.contains(filter.query, ignoreCase = true)
             val matchesCategory = filter.category == null || t.category == filter.category
             val matchesType = filter.type == null || t.type == filter.type
-            val matchesPeriod = when (filter.period) {
-                Period.ALL -> true
-                Period.THIS_MONTH -> t.monthKey() == currentMonth
-                Period.LAST_3_MONTHS -> t.monthKey() >= threeMonthsAgo
-            }
-            matchesText && matchesCategory && matchesType && matchesPeriod
+            val matchesFrom = filter.from == null || day >= filter.from
+            val matchesTo = filter.to == null || day <= filter.to
+            matchesText && matchesCategory && matchesType && matchesFrom && matchesTo
         }
-    }
 }

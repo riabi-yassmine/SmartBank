@@ -1,5 +1,15 @@
 <resources>
-    <color name="primary">#0D47A1</color>
-    <color name="primary_dark">#002171</color>
-    <color name="secondary">#00897B</color>
+    <!-- Thème SmartBank : indigo + orange (même palette que le Web) -->
+    <color name="primary">#4338CA</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="primary_soft">#EEF0FF</color>
+    <color name="secondary">#FF7A1A</color>
+    <color name="accent_soft">#FFF1E6</color>
+    <color name="background">#F3F4FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1E1B4B</color>
+    <color name="text_muted">#6B7280</color>
+    <color name="income">#16A34A</color>
+    <color name="expense">#E5484D</color>
+    <color name="warning_text">#C2410C</color>
 </resources>

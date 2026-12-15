@@ -81,6 +81,9 @@ public class DataSeeder implements CommandLineRunner {
         Account a6 = account(null, medina, "Compte courant", AccountType.COURANT, "•••• 5567", "540.25", "medina.demo1", "Demo1234");
         Account a7 = account(null, sahel, "Compte courant", AccountType.COURANT, "•••• 8842", "3200.00", "sahel.demo1", "Demo1234");
         Account a8 = account(null, sahel, "Compte épargne", AccountType.EPARGNE, "•••• 1199", "12000.00", "sahel.demo2", "Demo1234");
+        // Réserve : pour un utilisateur créé en direct pendant la soutenance
+        Account a9 = account(null, atlas, "Compte épargne", AccountType.EPARGNE, "•••• 6620", "4300.00", "atlas.demo2", "Demo1234");
+        Account a10 = account(null, medina, "Compte courant", AccountType.COURANT, "•••• 2048", "1350.00", "medina.demo2", "Demo1234");
 
         // ----- Historique de 12 mois clôturés (tableau de bord, budgets et prévision IA) -----
         // m = nombre de mois avant le mois en cours ; v fait varier légèrement les montants.
@@ -109,6 +112,8 @@ public class DataSeeder implements CommandLineRunner {
         // ----- Mois en cours : transactions déjà disponibles -----
         tx(a1, TransactionType.REVENU, "1500.00", day(0, 1), "Virement salaire", true);
         tx(a1, TransactionType.DEPENSE, "85.40", day(0, 2), "Carrefour Lac 2", true);
+        // Budget Transport (50 TND) déjà dépassé : alerte DANGER visible dès la connexion
+        tx(a1, TransactionType.DEPENSE, "58.00", day(0, 3), "Taxi Bolt", true);
 
         tx(a4, TransactionType.REVENU, "900.00", day(0, 1), "Virement salaire", true);
         tx(a4, TransactionType.DEPENSE, "45.00", day(0, 2), "Monoprix La Marsa", true);
@@ -133,6 +138,14 @@ public class DataSeeder implements CommandLineRunner {
 
         tx(a8, TransactionType.REVENU, "500.00", day(1, 30), "Versement épargne", true);
         tx(a8, TransactionType.REVENU, "1000.00", day(2, 1), "Prime annuelle", true);
+
+        tx(a9, TransactionType.REVENU, "400.00", day(1, 28), "Versement épargne", true);
+        tx(a9, TransactionType.REVENU, "400.00", day(0, 1), "Versement épargne", true);
+
+        tx(a10, TransactionType.REVENU, "1100.00", day(0, 1), "Virement salaire", true);
+        tx(a10, TransactionType.DEPENSE, "64.20", day(0, 2), "Monoprix Ennasr", true);
+        tx(a10, TransactionType.DEPENSE, "35.00", day(1, 25), "Spotify et Netflix", true);
+        tx(a10, TransactionType.DEPENSE, "88.00", day(1, 18), "Facture STEG", true);
 
         // ----- Nouvelles transactions « côté banque » : récupérées à « Actualiser » (US08) -----
         tx(a1, TransactionType.DEPENSE, "42.30", day(0, 4), "Pharmacie du Lac", false);

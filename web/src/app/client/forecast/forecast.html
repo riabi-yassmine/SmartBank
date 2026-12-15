@@ -40,56 +40,6 @@
         }
       </div>
 
-      <div class="evaluation-panel panel">
-        <h2>Évaluation du modèle</h2>
-
-        <p class="muted">
-          Nombre de mois testés : {{ data.evaluationSamples }}
-        </p>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <span>MAE</span>
-            <h3>
-              @if (data.mae !== null) {
-                {{ data.mae | number:'1.2-2' }} TND
-              } @else {
-                Non disponible
-              }
-            </h3>
-            <small>Erreur absolue moyenne</small>
-          </div>
-
-          <div class="metric-card">
-            <span>MSE</span>
-            <h3>
-              @if (data.mse !== null) {
-                {{ data.mse | number:'1.2-2' }}
-              } @else {
-                Non disponible
-              }
-            </h3>
-            <small>Erreur quadratique moyenne</small>
-          </div>
-
-          <div class="metric-card">
-            <span>RMSE</span>
-            <h3>
-              @if (data.rmse !== null) {
-                {{ data.rmse | number:'1.2-2' }} TND
-              } @else {
-                Non disponible
-              }
-            </h3>
-            <small>Racine de l'erreur quadratique</small>
-          </div>
-        </div>
-
-        <p class="evaluation-notice">
-          {{ data.evaluationNotice }}
-        </p>
-      </div>
-
       <div class="forecast-chart panel">
         <h2>Évolution prévisionnelle du solde</h2>
         <p class="muted">Projection sur les trois prochains mois</p>
@@ -98,10 +48,6 @@
         </div>
       </div>
 
-      <div class="method-info">
-        <strong>Méthode utilisée :</strong>
-        <p>{{ data.method }}</p>
-      </div>
     }
   }
 
@@ -152,28 +98,6 @@
         </table>
       }
 
-      <h3 class="sub-title">Qualité du modèle de détection</h3>
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <span>Précision</span>
-          <h3>{{ report.precision !== null ? (report.precision | percent:'1.1-1') : 'Non disponible' }}</h3>
-          <small>Alertes correctes parmi les alertes émises</small>
-        </div>
-        <div class="metric-card">
-          <span>Rappel</span>
-          <h3>{{ report.recall !== null ? (report.recall | percent:'1.1-1') : 'Non disponible' }}</h3>
-          <small>Anomalies détectées parmi les anomalies connues</small>
-        </div>
-        <div class="metric-card">
-          <span>F1</span>
-          <h3>{{ report.f1 !== null ? (report.f1 | percent:'1.1-1') : 'Non disponible' }}</h3>
-          <small>Moyenne harmonique précision / rappel</small>
-        </div>
-      </div>
-      <p class="evaluation-notice">
-        {{ report.evaluationNotice }}
-        @if (report.method) { Méthode : {{ report.method }}. }
-      </p>
     }
   </section>
 

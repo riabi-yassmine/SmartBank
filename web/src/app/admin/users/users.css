@@ -16,7 +16,7 @@ table {
 th, td {
   text-align: left;
   padding: 8px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #E7E8F5;
 }
 
 .badge {
@@ -28,12 +28,12 @@ th, td {
 
 .badge.active {
   background: #e6f4ea;
-  color: #1e8e3e;
+  color: #16A34A;
 }
 
 .badge.inactive {
-  background: #fce8e6;
-  color: #c0392b;
+  background: #FDECEC;
+  color: #E5484D;
 }
 
 .muted {
@@ -41,16 +41,16 @@ th, td {
 }
 
 button.danger {
-  color: #c0392b;
+  color: #E5484D;
 }.msg {
   margin: 12px 0 0;
   font-weight: bold;
 }
 
 .msg.error {
-  color: #c0392b;
+  color: #E5484D;
 }
 
 .msg.success {
-  color: #1e8e3e;
+  color: #16A34A;
 }

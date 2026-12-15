@@ -1,68 +1,59 @@
-.header {
+/* Page transactions : en-tête, barre de filtres horizontale, liste */
+.page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 16px;
+}
+.page-header h1 { margin: 0; }
+.page-header p { margin: 4px 0 0; color: var(--muted); }
+
+.message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  background: var(--green-soft);
+  color: var(--green);
+}
+.message.error { background: var(--red-soft); color: var(--red); }
+
+.filters {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  margin-bottom: 20px;
 }
 
-.refresh {
+/* Tous les filtres et le bouton sur une seule ligne */
+.filter-bar {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.muted {
-  font-size: 0.8rem;
-  color: #777;
-}
-
-.msg {
-  font-weight: bold;
-}
-
-.msg.error {
-  color: #c0392b;
-}
-
-.msg.success {
-  color: #1e8e3e;
-}
-
-.form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   align-items: flex-end;
-  margin-bottom: 8px;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
-
-.form label {
+.filter-bar .field {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
-  gap: 4px;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
 }
+.filter-bar .field label { font-size: 0.8rem; color: var(--muted); }
+.filter-bar input,
+.filter-bar select { width: 100%; }
+.filter-bar .reset { flex: 0 0 auto; height: 41px; white-space: nowrap; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-}
+.date-hint { margin: 10px 0 0; font-size: 0.8rem; color: var(--orange); font-weight: 600; }
 
-th,
-td {
-  text-align: left;
-  padding: 8px;
-  border-bottom: 1px solid #ddd;
-}
+.transactions-list h2 { margin-top: 0; }
 
-.revenu {
-  color: #1e8e3e;
-  font-weight: bold;
-}
-
-.depense {
-  color: #c0392b;
-  font-weight: bold;
+/* Sur petit écran seulement, les filtres passent sur deux lignes */
+@media (max-width: 900px) {
+  .filter-bar { flex-wrap: wrap; }
+  .filter-bar .field { flex: 1 1 calc(50% - 12px); }
+  .filter-bar .reset { flex: 1 1 100%; }
 }

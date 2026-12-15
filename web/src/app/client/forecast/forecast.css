@@ -11,52 +11,52 @@
 
 .page-header h1 {
   font-size: 28px;
-  color: #172554;
+  color: #1E1B4B;
   margin-bottom: 8px;
 }
 
 .page-header p {
-  color: #64748b;
+  color: #6B7280;
 }
 
 .current-balance {
-  background: #eff6ff;
-  padding: 25px;
-  border-radius: 14px;
+  background: linear-gradient(135deg, #4F46E5, #3730A3);
+  padding: 26px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   margin-bottom: 20px;
 }
 
 .current-balance span {
-  color: #475569;
+  color: #DDE0FF;
 }
 
 .current-balance h2 {
   font-size: 32px;
-  color: #1d4ed8;
+  color: #fff;
   margin: 10px 0 0;
 }
 
 .notice {
-  background: #fffbeb;
-  border-left: 4px solid #f59e0b;
-  padding: 16px;
-  border-radius: 8px;
+  background: #FFF4EA;
+  padding: 16px 20px;
+  border-radius: 16px;
   margin-bottom: 30px;
 }
 
 .notice strong {
-  color: #92400e;
+  color: #C2410C;
 }
 
 .notice p {
-  color: #78350f;
+  color: #9A3412;
   margin-bottom: 0;
 }
 
 .section-title {
   font-size: 20px;
   margin-bottom: 18px;
-  color: #172554;
+  color: #1E1B4B;
 }
 
 .forecast-cards {
@@ -68,45 +68,44 @@
 .forecast-card {
   background: white;
   padding: 24px;
-  border-radius: 14px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .forecast-card .month {
-  color: #64748b;
+  color: #6B7280;
   font-weight: 600;
 }
 
 .forecast-card h3 {
-  color: #15803d;
+  color: #4338CA;
   font-size: 23px;
   margin: 15px 0 8px;
 }
 
 .description {
-  color: #94a3b8;
+  color: #9CA3AF;
   font-size: 13px;
 }
 
 .method-info {
   margin-top: 25px;
   padding: 18px;
-  background: #f8fafc;
+  background: #F7F8FE;
   border-radius: 10px;
-  color: #475569;
+  color: #4B5563;
 }
 
 .loading {
   padding: 20px;
-  color: #64748b;
+  color: #6B7280;
 }
 
 .error-message {
   background: #fee2e2;
   color: #991b1b;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 16px;
 }
 
 .error-message button {
@@ -139,7 +138,7 @@
 }
 
 .forecast-chart .muted {
-  color: #6B7C8F;
+  color: #6B7280;
   margin-bottom: 16px;
 }
 .evaluation-panel {
@@ -157,11 +156,11 @@
 .metric-card {
   padding: 18px;
   border-radius: 10px;
-  background: #f4f7f9;
+  background: #F5F6FD;
 }
 
 .metric-card span {
-  color: #167D8D;
+  color: #4338CA;
   font-weight: 700;
 }
 
@@ -172,7 +171,7 @@
 
 .metric-card small,
 .evaluation-notice {
-  color: #6B7C8F;
+  color: #6B7280;
 }
 
 .evaluation-notice {

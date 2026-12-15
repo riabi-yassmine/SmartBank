@@ -6,7 +6,7 @@
 }
 
 .kpi {
-  border: 1px solid #ddd;
+  border: 1px solid #E7E8F5;
   border-radius: 8px;
   padding: 16px;
   min-width: 190px;
@@ -17,7 +17,7 @@
 
 .label {
   font-size: 0.85rem;
-  color: #666;
+  color: #6B7280;
 }
 
 .value {
@@ -31,15 +31,15 @@
 }
 
 .revenu {
-  color: #1e8e3e;
+  color: #16A34A;
 }
 
 .depense {
-  color: #c0392b;
+  color: #E5484D;
 }
 
 .warn {
-  color: #e67e22;
+  color: #FF7A1A;
 }
 
 .progress-zone {
@@ -51,14 +51,14 @@
 }
 
 .progress {
-  background: #eee;
+  background: #EEF0FB;
   border-radius: 8px;
   height: 12px;
   overflow: hidden;
 }
 
 .bar {
-  background: #1e8e3e;
+  background: #16A34A;
   height: 100%;
 }
 
@@ -82,5 +82,5 @@ table {
 th, td {
   text-align: left;
   padding: 8px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #E7E8F5;
 }

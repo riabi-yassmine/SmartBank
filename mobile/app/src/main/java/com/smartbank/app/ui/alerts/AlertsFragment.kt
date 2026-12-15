@@ -65,11 +65,7 @@ class AlertsFragment : BaseFragment<FragmentAlertsBinding>(FragmentAlertsBinding
             } ?: emptyList())
             if (f != null) {
                 binding.tvForecastNotice.text = "Estimation indicative — ${f.notice}"
-                binding.tvForecastQuality.text = if (f.mae != null && f.rmse != null) {
-                    "Solde actuel : ${f.currentBalance.toMoney()} • MAE ${f.mae.toMoney()} • RMSE ${f.rmse.toMoney()}"
-                } else {
-                    "Solde actuel : ${f.currentBalance.toMoney()} • ${f.evaluationNotice}"
-                }
+                binding.tvForecastQuality.text = "Solde actuel : ${f.currentBalance.toMoney()}"
             }
         }
         aiViewModel.forecastError.observe(viewLifecycleOwner) { error ->
@@ -91,10 +87,7 @@ class AlertsFragment : BaseFragment<FragmentAlertsBinding>(FragmentAlertsBinding
                 )
             })
             binding.tvNoAnomalies.isVisible = report.transactions.isEmpty()
-            binding.tvAnomalyQuality.text = if (report.precision != null && report.recall != null) {
-                String.format(Locale.FRANCE, "Qualité du modèle : précision %.1f %% • rappel %.1f %%",
-                    report.precision * 100, report.recall * 100)
-            } else ""
+            binding.tvAnomalyQuality.isVisible = false
         }
 
         aiViewModel.insights.observe(viewLifecycleOwner) { data ->

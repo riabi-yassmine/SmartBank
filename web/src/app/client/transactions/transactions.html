@@ -18,32 +18,31 @@
   }
 
   <section class="filters">
-    <h2>Filtres</h2>
-
-    <div class="filter-fields">
-      <div>
+    <div class="filter-bar">
+      <div class="field">
         <label for="filterFrom">Du</label>
         <input
           id="filterFrom"
           type="date"
-          [max]="today"
+          [max]="filterTo() || today"
           [ngModel]="filterFrom()"
-          (ngModelChange)="filterFrom.set($event)"
+          (ngModelChange)="setFrom($event)"
         />
       </div>
 
-      <div>
+      <div class="field">
         <label for="filterTo">Au</label>
         <input
           id="filterTo"
           type="date"
+          [min]="filterFrom()"
           [max]="today"
           [ngModel]="filterTo()"
-          (ngModelChange)="filterTo.set($event)"
+          (ngModelChange)="setTo($event)"
         />
       </div>
 
-      <div>
+      <div class="field">
         <label for="filterCategory">Catégorie</label>
         <select
           id="filterCategory"
@@ -59,7 +58,7 @@
         </select>
       </div>
 
-      <div>
+      <div class="field">
         <label for="filterType">Type</label>
         <select
           id="filterType"
@@ -71,11 +70,15 @@
           <option value="DEPENSE">Dépense</option>
         </select>
       </div>
+
+      <button type="button" class="secondary reset" (click)="resetFilters()">
+        Réinitialiser
+      </button>
     </div>
 
-    <button type="button" (click)="resetFilters()">
-      Réinitialiser les filtres
-    </button>
+    @if (dateHint()) {
+      <p class="date-hint">{{ dateHint() }}</p>
+    }
   </section>
 
   <section class="transactions-list">

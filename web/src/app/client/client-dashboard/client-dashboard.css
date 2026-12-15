@@ -6,7 +6,7 @@
 }
 
 .kpi {
-  border: 1px solid #ddd;
+  border: 1px solid #E7E8F5;
   border-radius: 8px;
   padding: 16px;
   min-width: 180px;
@@ -17,7 +17,7 @@
 
 .label {
   font-size: 0.85rem;
-  color: #666;
+  color: #6B7280;
 }
 
 .value {
@@ -26,11 +26,11 @@
 }
 
 .revenu {
-  color: #1e8e3e;
+  color: #16A34A;
 }
 
 .depense {
-  color: #c0392b;
+  color: #E5484D;
 }
 
 .month {
@@ -75,7 +75,7 @@
   justify-content: center;
   gap: 8px;
   padding: 11px 18px;
-  background: #167D8D;
+  background: #4338CA;
   color: white;
   text-decoration: none;
   border-radius: 8px;
@@ -84,7 +84,7 @@
 }
 
 .forecast-button:hover {
-  background: #105F6B;
+  background: #3730A3;
 }
 
 @media (max-width: 600px) {

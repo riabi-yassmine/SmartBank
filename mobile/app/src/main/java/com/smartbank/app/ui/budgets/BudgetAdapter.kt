@@ -24,9 +24,9 @@ class BudgetAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val s = getItem(position)
         val color = when (s.level) {
-            BudgetLevel.OK -> Color.parseColor("#2E7D32")
-            BudgetLevel.WARNING -> Color.parseColor("#EF6C00")
-            BudgetLevel.EXCEEDED -> Color.parseColor("#C62828")
+            BudgetLevel.OK -> Color.parseColor("#4338CA")
+            BudgetLevel.WARNING -> Color.parseColor("#FF7A1A")
+            BudgetLevel.EXCEEDED -> Color.parseColor("#E5484D")
         }
         with(holder.binding) {
             tvCategory.text = s.budget.category

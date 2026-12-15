@@ -12,7 +12,7 @@
   gap: 12px;
 }
 .badge {
-  background: #c0392b;
+  background: #E5484D;
   color: white;
   border-radius: 10px;
   padding: 1px 7px;
@@ -28,11 +28,11 @@
 }
 
 .banner.warning {
-  background: #fff4e5;
-  color: #b9610b;
+  background: #FFF1E6;
+  color: #C2410C;
 }
 
 .banner.danger {
-  background: #fce8e6;
-  color: #c0392b;
+  background: #FDECEC;
+  color: #E5484D;
 }

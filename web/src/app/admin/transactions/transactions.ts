@@ -65,6 +65,17 @@ export class AdminTransactions implements OnInit {
     }
   }
 
+  today = new Date().toISOString().slice(0, 10);
+
+  // La date de fin ne peut pas précéder la date de début
+  onFromChange(): void {
+    if (this.from && this.to && this.to < this.from) this.to = this.from;
+  }
+
+  onToChange(): void {
+    if (this.from && this.to && this.to < this.from) this.to = this.from;
+  }
+
   async reset(): Promise<void> {
     this.from = this.to = this.type = this.user = '';
     this.suspiciousOnly = false;

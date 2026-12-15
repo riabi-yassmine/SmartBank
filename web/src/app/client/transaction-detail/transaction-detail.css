@@ -1,7 +1,7 @@
 .detail {
   max-width: 520px;
   background: white;
-  border: 1px solid #ddd;
+  border: 1px solid #E7E8F5;
   border-radius: 8px;
   margin-top: 16px;
 }
@@ -11,7 +11,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #EEF0FB;
 }
 
 .row:last-child {
@@ -19,18 +19,18 @@
 }
 
 .row span {
-  color: #666;
+  color: #6B7280;
 }
 
 .revenu {
-  color: #1e8e3e;
+  color: #16A34A;
 }
 
 .depense {
-  color: #c0392b;
+  color: #E5484D;
 }
 
 .error {
-  color: #c0392b;
+  color: #E5484D;
   font-weight: bold;
 }

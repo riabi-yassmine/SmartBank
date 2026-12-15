@@ -1,7 +1,76 @@
 <resources>
     <style name="Theme.SmartBank" parent="Theme.Material3.Light">
         <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryContainer">@color/primary_soft</item>
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorSecondaryContainer">@color/accent_soft</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="actionBarStyle">@style/SmartBank.ActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+        <item name="materialCardViewStyle">@style/SmartBank.Card</item>
+        <item name="materialButtonStyle">@style/SmartBank.Button</item>
+        <item name="bottomNavigationStyle">@style/SmartBank.BottomNav</item>
+        <item name="textInputStyle">@style/SmartBank.TextInput</item>
+    </style>
+
+    <!-- Barre du haut indigo, titre blanc, sans ombre -->
+    <style name="SmartBank.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/primary</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextStyle">@style/SmartBank.ActionBar.Title</item>
+    </style>
+
+    <style name="SmartBank.ActionBar.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Cartes blanches très arrondies, sans bordure, ombre douce -->
+    <style name="SmartBank.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Carte mise en avant (solde total) : fond indigo -->
+    <style name="SmartBank.Card.Hero">
+        <item name="cardBackgroundColor">@color/primary</item>
+        <item name="cardElevation">6dp</item>
+    </style>
+
+    <style name="SmartBank.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="SmartBank.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/SmartBank.BottomNav.Indicator</item>
+        <item name="elevation">12dp</item>
+    </style>
+
+    <style name="SmartBank.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/primary_soft</item>
+    </style>
+
+    <style name="SmartBank.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/primary</item>
     </style>
 </resources>
