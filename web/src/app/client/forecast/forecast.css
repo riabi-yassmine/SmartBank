@@ -185,3 +185,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Alertes IA et analyse des habitudes */
+.ai-section {
+  margin-top: 24px;
+}
+
+.ai-section table {
+  margin: 12px 0 20px;
+}
+
+.sub-title {
+  margin: 20px 0 10px;
+  font-size: 1rem;
+}
+
+.reason {
+  color: var(--muted);
+  font-size: 0.82rem;
+  max-width: 360px;
+}
+
+.trend.up {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.tips {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+

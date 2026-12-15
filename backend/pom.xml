@@ -66,6 +66,12 @@
 		</dependency>
 
 		<!-- Lombok -->
+		<!-- Documentation de l'API (Swagger UI : /swagger-ui.html) -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.3.0</version>
+		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>

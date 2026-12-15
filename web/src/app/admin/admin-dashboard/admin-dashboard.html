@@ -22,7 +22,7 @@
   <div class="kpi">
     <span class="label">Transactions suspectes (IA)</span>
     <span class="value warn">{{ suspiciousCount }}</span>
-    <span class="hint">Disponible après intégration de l'IA</span>
+    <a class="hint" routerLink="/admin/transactions" [queryParams]="{ suspicious: true }">Voir les transactions à vérifier</a>
   </div>
 </div>
 <h2>Statistiques des transactions</h2>

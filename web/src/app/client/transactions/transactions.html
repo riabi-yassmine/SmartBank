@@ -101,7 +101,12 @@
             @for (transaction of filteredTransactions(); track transaction.id) {
               <tr>
                 <td>{{ transaction.date | date:'dd/MM/yyyy' }}</td>
-                <td>{{ transaction.description }}</td>
+                <td>
+                  {{ transaction.description }}
+                  @if (transaction.suspicious) {
+                    <span class="badge review" [title]="transaction.anomalyReason ?? ''">À vérifier</span>
+                  }
+                </td>
                 <td>{{ accountName(transaction.accountId) }}</td>
                 <td>{{ categoryName(transaction.categoryId) }}</td>
                 <td>{{ transaction.type }}</td>

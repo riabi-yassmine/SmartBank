@@ -11,7 +11,7 @@ import com.smartbank.app.data.model.User
 
 @Database(
     entities = [User::class, Account::class, BankTransaction::class, Budget::class],
-    version = 1,
+    version = 2, // v2 : champs d'alerte IA sur les transactions
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

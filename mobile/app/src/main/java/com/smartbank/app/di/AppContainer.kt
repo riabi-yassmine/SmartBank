@@ -18,4 +18,5 @@ class AppContainer(context: Context) {
     val transactionRepository = TransactionRepository(api, database.transactionDao())
     val budgetRepository = BudgetRepository(api, database.budgetDao())
     val categoryRepository = CategoryRepository(api)
+    val aiRepository = AiRepository(api)
 }

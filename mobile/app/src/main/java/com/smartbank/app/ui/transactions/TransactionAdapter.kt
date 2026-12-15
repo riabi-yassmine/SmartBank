@@ -24,7 +24,7 @@ class TransactionAdapter(private val onClick: (BankTransaction) -> Unit) :
         val isIncome = t.type == Constants.TYPE_INCOME
         with(holder.binding) {
             tvDescription.text = t.description?.takeIf { it.isNotBlank() } ?: t.category
-            tvMeta.text = "${t.date} • ${t.category}"
+            tvMeta.text = "${t.date} • ${t.category}" + if (t.suspicious) " • ⚠ À vérifier" else ""
             tvAmount.text = (if (isIncome) "+ " else "- ") + t.amount.toMoney()
             tvAmount.setTextColor(if (isIncome) Color.parseColor("#2E7D32") else Color.parseColor("#C62828"))
             root.setOnClickListener { onClick(t) }

@@ -63,21 +63,19 @@ Les principaux objectifs de SmartBank sont :
 
 ## Architecture du projet
 
-Le projet est organisé en deux dossiers principaux :
-
 ```text
 SmartBank/
-│
-├── web/                 # Application Frontend Angular
-│
-├── backend/             # Application Backend Spring Boot
-│
-├── README.md            # Documentation du projet
-│
-└── .gitignore           # Fichiers exclus de Git
+├── web/        # Frontend Angular (espace client et espace administrateur)
+├── backend/    # API REST Spring Boot + MySQL
+├── mobile/     # Application Android (Kotlin)
+├── ai/         # Module IA Python : détection des transactions inhabituelles (FastAPI + scikit-learn)
+├── postman/    # Collections de tests des API
+├── powerbi/    # Vues SQL pour les tableaux de bord Power BI
+└── docs/       # Diagrammes UML (draw.io), rapport et présentation
 ```
 
-L'application mobile Android et le module d'intelligence artificielle font partie du périmètre global du projet et seront intégrés selon le planning de développement.
+Le backend appelle le module IA Python sur `http://127.0.0.1:8000`. Si ce service est arrêté,
+l'application continue de fonctionner : les dernières alertes connues restent affichées.
 
 ## Fonctionnalités principales
 
@@ -184,6 +182,20 @@ Ce sprint vise à fournir aux utilisateurs une meilleure visibilité sur leur si
 
 Les fonctionnalités sont soumises aux tests et à la validation de leurs critères d'acceptation.
 
+## Sprint 4 – Intelligence artificielle et intégration finale
+
+| User Story | Réalisation |
+|---|---|
+| US23 – Prévision du solde | `GET /api/forecast` : moyenne des flux nets mensuels (jusqu'à 6 mois), évaluée par backtesting avec MAE et RMSE. |
+| US24 – Prévision sur le Web | Page « Prévisions et IA » : courbe et valeurs, mention « estimation indicative ». |
+| US25 – Détection des transactions inhabituelles | Module Python : Isolation Forest (scikit-learn) + écart robuste par catégorie. Précision 88,1 %, rappel 99,6 % sur 31 635 transactions fictives (`python evaluate.py`). |
+| US26 – Transactions suspectes sur le Web | Liste « À vérifier » avec la raison de chaque alerte, sans affirmation de fraude. |
+| US27 – IA sur mobile | Écran « Alertes & IA » : prévision, transactions à vérifier, analyse des dépenses. |
+| US33 – Suivi admin des alertes IA | Nombre et liste des transactions signalées, page « Transactions » filtrable par date, utilisateur et type. |
+| CDC §6 – Habitudes et recommandations | `GET /api/ai/insights` : moyenne par catégorie, part, évolution, taux d'épargne et recommandations. |
+
+Documentation de l'API : `http://localhost:8081/swagger-ui.html` (bouton « Authorize » avec le jeton JWT).
+
 ## Installation et exécution
 
 ### Prérequis
@@ -195,6 +207,8 @@ Avant de lancer le projet, les outils suivants doivent être installés :
 - Java JDK.
 - Maven.
 - MySQL.
+- Python 3.11 ou plus récent (module IA).
+- Android Studio (application mobile).
 - Git.
 
 ### 1. Cloner le dépôt GitHub
@@ -243,6 +257,45 @@ Depuis le dossier `backend`, lancer :
 ```
 
 **Remarque :** Les paramètres de connexion à la base de données et les secrets doivent être configurés localement avant le lancement.
+Chaque membre ajoute son mot de passe MySQL dans `backend/secrets.properties` (non versionné) :
+
+```properties
+spring.datasource.password=votre_mot_de_passe
+```
+
+Pour charger les données de démonstration (12 mois d'historique, dates relatives à aujourd'hui),
+lancer le backend avec le profil `dev` sur une base vide :
+
+```bash
+.\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+### 4. Lancer le module IA Python
+
+```bash
+cd ai
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+- Évaluer le détecteur (précision et rappel) : `.venv\Scripts\python evaluate.py`
+- Lancer les tests : `.venv\Scripts\python -m pytest`
+
+Lancer le module IA avant le backend pour que les données existantes soient analysées au démarrage.
+Sinon, l'analyse se fait à la prochaine actualisation, ou avec le bouton « Relancer l'analyse IA » de l'espace administrateur.
+
+### 5. Lancer l'application mobile
+
+Ouvrir le dossier `mobile` dans Android Studio, puis lancer l'application.
+L'adresse du backend est définie par `BASE_URL` dans `mobile/app/build.gradle.kts`
+(`http://10.0.2.2:8081/api/` sur un émulateur, l'adresse IP du PC sur un téléphone du même réseau).
+
+### 6. Tests et outils
+
+- Tests du backend : `.\mvnw.cmd test` (les tests unitaires des services n'ont pas besoin de MySQL).
+- Postman : importer `postman/SmartBank_Sprint4.postman_collection.json`, puis lancer la collection.
+- Power BI : voir `powerbi/README.md`.
 
 ## Équipe de développement
 

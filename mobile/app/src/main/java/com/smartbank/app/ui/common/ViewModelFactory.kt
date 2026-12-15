@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.smartbank.app.di.AppContainer
 import com.smartbank.app.ui.accounts.AccountViewModel
+import com.smartbank.app.ui.alerts.AiViewModel
 import com.smartbank.app.ui.auth.AuthViewModel
 import com.smartbank.app.ui.budgets.BudgetViewModel
 import com.smartbank.app.ui.dashboard.DashboardViewModel
@@ -19,6 +20,7 @@ class ViewModelFactory(private val c: AppContainer) : ViewModelProvider.Factory 
         AccountViewModel::class.java -> AccountViewModel(c.accountRepository, c.transactionRepository)
         TransactionViewModel::class.java -> TransactionViewModel(c.transactionRepository)
         BudgetViewModel::class.java -> BudgetViewModel(c.budgetRepository, c.transactionRepository, c.categoryRepository)
+        AiViewModel::class.java -> AiViewModel(c.aiRepository)
         else -> throw IllegalArgumentException("ViewModel inconnu : ${modelClass.name}")
     } as T
 }

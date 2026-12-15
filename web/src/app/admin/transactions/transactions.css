@@ -1,0 +1,59 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 16px 0;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.filters label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.small {
+  align-self: flex-start;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.reason {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  max-width: 240px;
+}
+
+.amount.in { color: var(--green); }
+.amount.out { color: var(--text); }
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.note {
+  margin-top: 16px;
+}
+
+.tx-table td { vertical-align: top; }
+.nowrap { white-space: nowrap; }
+.right { text-align: right; }
+

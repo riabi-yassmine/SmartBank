@@ -22,4 +22,8 @@ interface ApiService {
     @DELETE("budgets/{id}") suspend fun deleteBudget(@Path("id") id: Long): Response<Unit>
     @GET("dashboard/summary") suspend fun getDashboardSummary(@Query("month") month: String? = null): Response<DashboardSummary>
     @GET("alerts") suspend fun getAlerts(): Response<List<BudgetAlert>>
+    // US27 : prévisions et alertes IA sur mobile
+    @GET("forecast") suspend fun getForecast(): Response<Forecast>
+    @GET("ai/anomalies") suspend fun getAnomalies(): Response<AnomalyReport>
+    @GET("ai/insights") suspend fun getInsights(): Response<Insights>
 }

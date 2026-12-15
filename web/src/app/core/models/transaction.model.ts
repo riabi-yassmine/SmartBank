@@ -12,4 +12,7 @@ export interface Transaction {
   maskedNumber?: string;
   bankName?: string;
   categoryName?: string;
+  // US25 : alerte IA « à vérifier »
+  suspicious?: boolean;
+  anomalyReason?: string | null;
 }

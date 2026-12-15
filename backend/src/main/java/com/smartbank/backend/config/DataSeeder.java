@@ -102,6 +102,10 @@ public class DataSeeder implements CommandLineRunner {
             tx(a3, TransactionType.DEPENSE, money(25 + v * 3), day(m, 22), "Pharmacie Centrale", true);
         }
 
+        // ----- Transactions inhabituelles (démonstration de l'IA, US25) -----
+        tx(a1, TransactionType.DEPENSE, "1450.00", day(3, 9), "Achat Mytek électroménager", true);
+        tx(a4, TransactionType.DEPENSE, "260.00", day(2, 14), "Taxi aéroport Tunis-Carthage", true);
+
         // ----- Mois en cours : transactions déjà disponibles -----
         tx(a1, TransactionType.REVENU, "1500.00", day(0, 1), "Virement salaire", true);
         tx(a1, TransactionType.DEPENSE, "85.40", day(0, 2), "Carrefour Lac 2", true);
@@ -133,6 +137,8 @@ public class DataSeeder implements CommandLineRunner {
         // ----- Nouvelles transactions « côté banque » : récupérées à « Actualiser » (US08) -----
         tx(a1, TransactionType.DEPENSE, "42.30", day(0, 4), "Pharmacie du Lac", false);
         tx(a1, TransactionType.REVENU, "120.00", day(0, 5), "Virement reçu", false);
+        // Dépense inhabituelle révélée par « Actualiser » : signalée par l'IA
+        tx(a1, TransactionType.DEPENSE, "690.00", day(0, 5), "Carrefour Lac 2", false);
         tx(a4, TransactionType.DEPENSE, "80.00", day(0, 5), "Facture Ooredoo", false);
         tx(a5, TransactionType.DEPENSE, "28.00", day(0, 5), "Taxi Uber", false);
         tx(a6, TransactionType.DEPENSE, "60.00", day(0, 5), "Monoprix Menzah", false);

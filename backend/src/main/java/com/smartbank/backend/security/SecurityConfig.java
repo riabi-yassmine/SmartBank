@@ -36,7 +36,11 @@ public class SecurityConfig {
                             "/api/auth/verify-email",
                             "/api/auth/forgot-password",
                             "/api/auth/reset-password",
-                            "/api/health"
+                            "/api/health",
+                            // Documentation de l'API (lecture seule ; chaque appel exige toujours un JWT)
+                            "/swagger-ui.html",
+                            "/swagger-ui/**",
+                            "/v3/api-docs/**"
                     ).permitAll()
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
                     .anyRequest().authenticated())
