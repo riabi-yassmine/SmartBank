@@ -39,6 +39,8 @@ public class BudgetSeeder implements CommandLineRunner {
         seed("yassmine@test.tn", "Alimentation", "100.00");
         seed("yassmine@test.tn", "Transport", "50.00");
         seed("yassmine@test.tn", "Loisirs", "40.00");
+        seed("yassmine@test.tn", "Factures", "150.00");
+        seed("yassmine@test.tn", "Santé", "80.00");
         seed("ameni@test.tn", "Alimentation", "200.00");
     }
 

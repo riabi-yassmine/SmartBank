@@ -114,9 +114,15 @@ public class DataSeeder implements CommandLineRunner {
         tx(a1, TransactionType.DEPENSE, "85.40", day(0, 2), "Carrefour Lac 2", true);
         // Budget Transport (50 TND) déjà dépassé : alerte DANGER visible dès la connexion
         tx(a1, TransactionType.DEPENSE, "58.00", day(0, 3), "Taxi Bolt", true);
+        // Autres dépenses du mois : un graphique « Répartition des dépenses » plus parlant
+        tx(a1, TransactionType.DEPENSE, "112.00", day(0, 3), "Facture STEG", true);
+        tx(a1, TransactionType.DEPENSE, "30.00", day(0, 4), "Cinéma Le Rio", true);
+        tx(a1, TransactionType.DEPENSE, "38.00", day(0, 4), "Librairie Al Kitab", true);
 
         tx(a4, TransactionType.REVENU, "900.00", day(0, 1), "Virement salaire", true);
         tx(a4, TransactionType.DEPENSE, "45.00", day(0, 2), "Monoprix La Marsa", true);
+        tx(a4, TransactionType.DEPENSE, "24.00", day(0, 3), "Taxi centre ville", true);
+        tx(a4, TransactionType.DEPENSE, "19.90", day(0, 4), "Netflix abonnement", true);
         tx(a3, TransactionType.REVENU, "200.00", day(0, 1), "Versement mensuel", true);
 
         // ----- Comptes à connecter : mois précédent et mois en cours -----
