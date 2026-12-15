@@ -61,6 +61,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./client/budgets/budgets').then(m => m.Budgets),
       },
+      {
+  path: 'forecast',
+  loadComponent: () =>
+    import('./client/forecast/forecast').then(m => m.Forecast),
+},
     ],
   },
 

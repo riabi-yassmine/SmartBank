@@ -1,18 +1,29 @@
+
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { TransactionService } from '../../core/services/transaction.service';
 import { AccountService } from '../../core/services/account.service';
 import { CategoryService } from '../../core/services/category.service';
 
 @Component({
   selector: 'app-transactions',
-  imports: [FormsModule, CurrencyPipe, DatePipe, RouterLink],
+  imports: [FormsModule, CurrencyPipe, DatePipe],
   templateUrl: './transactions.html',
   styleUrl: './transactions.css'
 })
 export class Transactions {
+
+  // Date du jour au format YYYY-MM-DD
+  today: string = (() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  })();
+
   private transactionService = inject(TransactionService);
   private accountService = inject(AccountService);
   private categoryService = inject(CategoryService);
@@ -29,7 +40,7 @@ export class Transactions {
   // US10 : filtres
   filterFrom = signal('');
   filterTo = signal('');
-  filterCategory = signal(0); // 0 = toutes
+  filterCategory = signal(0);
   filterType = signal<'ALL' | 'REVENU' | 'DEPENSE'>('ALL');
 
   filteredTransactions = computed(() => {
@@ -43,6 +54,7 @@ export class Transactions {
       if (to && t.date > to) return false;
       if (cat !== 0 && t.categoryId !== cat) return false;
       if (type !== 'ALL' && t.type !== type) return false;
+
       return true;
     });
   });
@@ -57,6 +69,7 @@ export class Transactions {
 
   async refresh(): Promise<void> {
     if (this.refreshing()) return;
+
     this.refreshing.set(true);
     this.message.set('');
 

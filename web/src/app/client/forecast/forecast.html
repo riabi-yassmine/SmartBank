@@ -1,0 +1,107 @@
+
+<div class="forecast-container">
+  <div class="page-header">
+    <h1>Prévision du solde</h1>
+    <p>Estimation de l'évolution de vos soldes pour les trois prochains mois.</p>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">Chargement des prévisions...</div>
+  }
+
+  @if (error()) {
+    <div class="error-message">
+      {{ error() }}
+      <button (click)="loadForecast()">Réessayer</button>
+    </div>
+  }
+
+  @if (forecast(); as data) {
+    @if (!loading()) {
+      <div class="current-balance">
+        <span>Solde actuel total</span>
+        <h2>{{ data.currentBalance | number:'1.2-2' }} TND</h2>
+      </div>
+
+      <div class="notice">
+        <strong>Estimation indicative</strong>
+        <p>{{ data.notice }}</p>
+      </div>
+
+      <h2 class="section-title">Prévisions des trois prochains mois</h2>
+
+      <div class="forecast-cards">
+        @for (point of data.forecasts; track point.month) {
+          <div class="forecast-card">
+            <span class="month">{{ point.month }}</span>
+            <h3>{{ point.predictedBalance | number:'1.2-2' }} TND</h3>
+            <span class="description">Solde prévisionnel</span>
+          </div>
+        }
+      </div>
+
+      <div class="evaluation-panel panel">
+        <h2>Évaluation du modèle</h2>
+
+        <p class="muted">
+          Nombre de mois testés : {{ data.evaluationSamples }}
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span>MAE</span>
+            <h3>
+              @if (data.mae !== null) {
+                {{ data.mae | number:'1.2-2' }} TND
+              } @else {
+                Non disponible
+              }
+            </h3>
+            <small>Erreur absolue moyenne</small>
+          </div>
+
+          <div class="metric-card">
+            <span>MSE</span>
+            <h3>
+              @if (data.mse !== null) {
+                {{ data.mse | number:'1.2-2' }}
+              } @else {
+                Non disponible
+              }
+            </h3>
+            <small>Erreur quadratique moyenne</small>
+          </div>
+
+          <div class="metric-card">
+            <span>RMSE</span>
+            <h3>
+              @if (data.rmse !== null) {
+                {{ data.rmse | number:'1.2-2' }} TND
+              } @else {
+                Non disponible
+              }
+            </h3>
+            <small>Racine de l'erreur quadratique</small>
+          </div>
+        </div>
+
+        <p class="evaluation-notice">
+          {{ data.evaluationNotice }}
+        </p>
+      </div>
+
+      <div class="forecast-chart panel">
+        <h2>Évolution prévisionnelle du solde</h2>
+        <p class="muted">Projection sur les trois prochains mois</p>
+        <div class="chart-box">
+          <canvas #forecastCanvas></canvas>
+        </div>
+      </div>
+
+      <div class="method-info">
+        <strong>Méthode utilisée :</strong>
+        <p>{{ data.method }}</p>
+      </div>
+    }
+  }
+</div>

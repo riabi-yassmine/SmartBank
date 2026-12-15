@@ -61,3 +61,35 @@
   flex-direction: column;
   gap: 8px;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.forecast-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: #167D8D;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.forecast-button:hover {
+  background: #105F6B;
+}
+
+@media (max-width: 600px) {
+  .header-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+}

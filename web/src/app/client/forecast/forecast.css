@@ -1,0 +1,187 @@
+
+.forecast-container {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #64748b;
+}
+
+.current-balance {
+  background: #eff6ff;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.current-balance span {
+  color: #475569;
+}
+
+.current-balance h2 {
+  font-size: 32px;
+  color: #1d4ed8;
+  margin: 10px 0 0;
+}
+
+.notice {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.notice strong {
+  color: #92400e;
+}
+
+.notice p {
+  color: #78350f;
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #172554;
+}
+
+.forecast-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.forecast-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.forecast-card .month {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.forecast-card h3 {
+  color: #15803d;
+  font-size: 23px;
+  margin: 15px 0 8px;
+}
+
+.description {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.method-info {
+  margin-top: 25px;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 10px;
+  color: #475569;
+}
+
+.loading {
+  padding: 20px;
+  color: #64748b;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.error-message button {
+  margin-left: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .forecast-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-container {
+    padding: 16px;
+  }
+}
+.forecast-chart {
+  margin-top: 24px;
+}
+
+.chart-box {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+
+.forecast-chart h2 {
+  margin-bottom: 8px;
+}
+
+.forecast-chart .muted {
+  color: #6B7C8F;
+  margin-bottom: 16px;
+}
+.evaluation-panel {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.metric-card {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f4f7f9;
+}
+
+.metric-card span {
+  color: #167D8D;
+  font-weight: 700;
+}
+
+.metric-card h3 {
+  margin: 12px 0 8px;
+  font-size: 22px;
+}
+
+.metric-card small,
+.evaluation-notice {
+  color: #6B7C8F;
+}
+
+.evaluation-notice {
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
