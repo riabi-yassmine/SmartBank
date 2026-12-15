@@ -9,7 +9,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.context.annotation.Profile;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import org.springframework.core.annotation.Order;
 
@@ -60,12 +62,13 @@ public class DataSeeder implements CommandLineRunner {
         Bank sahel = bankRepository.save(new Bank("Banque Sahel Démo", "Banque fictive pour les tests"));
 
         // ----- Utilisateurs -----
-        user("Admin SmartBank", "admin@smartbank.tn", Role.ADMIN, true, "2026-09-01", "Admin123");
-        User yassmine = user("Yassmine Riabi", "yassmine@test.tn", Role.USER, true, "2026-09-15", "User1234");
-        User ameni = user("Ameni Oueslati", "ameni@test.tn", Role.USER, true, "2026-09-20", "User1234");
-        user("Ahmed Ben Ali", "ahmed@test.tn", Role.USER, false, "2026-10-02", "User1234");
-        user("Sarra Mansouri", "sarra@test.tn", Role.USER, true, "2026-10-10", "User1234");
-        user("Mohamed Trabelsi", "mohamed@test.tn", Role.USER, true, "2026-10-18", "User1234");
+        // Les dates sont relatives à aujourd'hui : la démo reste à jour quel que soit le jour du lancement.
+        user("Admin SmartBank", "admin@smartbank.tn", Role.ADMIN, true, day(14, 1), "Admin123");
+        User yassmine = user("Yassmine Riabi", "yassmine@test.tn", Role.USER, true, day(13, 15), "User1234");
+        User ameni = user("Ameni Oueslati", "ameni@test.tn", Role.USER, true, day(13, 20), "User1234");
+        user("Ahmed Ben Ali", "ahmed@test.tn", Role.USER, false, day(2, 2), "User1234");
+        user("Sarra Mansouri", "sarra@test.tn", Role.USER, true, day(1, 10), "User1234");
+        user("Mohamed Trabelsi", "mohamed@test.tn", Role.USER, true, day(1, 18), "User1234");
 
         // ----- Comptes de démonstration -----
         // Déjà connectés à un utilisateur
@@ -79,57 +82,88 @@ public class DataSeeder implements CommandLineRunner {
         Account a7 = account(null, sahel, "Compte courant", AccountType.COURANT, "•••• 8842", "3200.00", "sahel.demo1", "Demo1234");
         Account a8 = account(null, sahel, "Compte épargne", AccountType.EPARGNE, "•••• 1199", "12000.00", "sahel.demo2", "Demo1234");
 
-        // ----- Transactions déjà disponibles -----
-        tx(a1, TransactionType.REVENU, "1500.00", "2026-11-01", "Virement salaire novembre", true);
-        tx(a1, TransactionType.DEPENSE, "85.40", "2026-11-02", "Carrefour Lac 2", true);
-        tx(a1, TransactionType.DEPENSE, "20.00", "2026-10-30", "Taxi centre ville", true);
-        tx(a2, TransactionType.REVENU, "300.00", "2026-10-28", "Versement épargne", true);
-        tx(a1, TransactionType.DEPENSE, "60.00", "2026-10-25", "Cinéma Le Rio", true);
+        // ----- Historique de 12 mois clôturés (tableau de bord, budgets et prévision IA) -----
+        // m = nombre de mois avant le mois en cours ; v fait varier légèrement les montants.
+        for (int m = 1; m <= 12; m++) {
+            int v = (m * 7) % 5;
 
-        tx(a4, TransactionType.REVENU, "900.00", "2026-11-01", "Virement salaire novembre", true);
-        tx(a4, TransactionType.DEPENSE, "45.00", "2026-11-02", "Monoprix La Marsa", true);
-        tx(a3, TransactionType.REVENU, "200.00", "2026-11-01", "Versement mensuel", true);
-        tx(a3, TransactionType.DEPENSE, "35.00", "2026-10-27", "Pharmacie Centrale", true);
-        tx(a4, TransactionType.DEPENSE, "120.00", "2026-10-29", "Facture STEG", true);
+            tx(a1, TransactionType.REVENU, "1500.00", day(m, 1), "Virement salaire", true);
+            tx(a1, TransactionType.DEPENSE, money(310 + v * 12.5), day(m, 6), "Carrefour Lac 2", true);
+            tx(a1, TransactionType.DEPENSE, money(45 + v * 5), day(m, 12), "Taxi Bolt", true);
+            tx(a1, TransactionType.DEPENSE, money(95 + v * 8), day(m, 18), "Facture STEG", true);
+            tx(a1, TransactionType.DEPENSE, money(60 + v * 10), day(m, 24), "Cinéma Le Rio", true);
+            tx(a2, TransactionType.REVENU, "300.00", day(m, 28), "Versement épargne", true);
 
-        tx(a5, TransactionType.REVENU, "1800.00", "2026-11-01", "Salaire novembre", true);
-        tx(a5, TransactionType.DEPENSE, "95.60", "2026-11-03", "Carrefour Market", true);
-        tx(a5, TransactionType.DEPENSE, "40.00", "2026-11-03", "Station essence Agil", true);
-        tx(a5, TransactionType.DEPENSE, "65.00", "2026-10-28", "Facture Ooredoo", true);
-        tx(a5, TransactionType.DEPENSE, "150.00", "2026-10-20", "Clinique Les Jasmins", true);
+            tx(a4, TransactionType.REVENU, "900.00", day(m, 1), "Virement salaire", true);
+            tx(a4, TransactionType.DEPENSE, money(220 + v * 10), day(m, 5), "Monoprix La Marsa", true);
+            tx(a4, TransactionType.DEPENSE, money(70 + v * 3), day(m, 15), "Facture Ooredoo", true);
+            tx(a4, TransactionType.DEPENSE, money(30 + v * 4), day(m, 20), "Taxi centre ville", true);
+            tx(a3, TransactionType.REVENU, "200.00", day(m, 2), "Versement mensuel", true);
+            tx(a3, TransactionType.DEPENSE, money(25 + v * 3), day(m, 22), "Pharmacie Centrale", true);
+        }
 
-        tx(a6, TransactionType.REVENU, "700.00", "2026-11-01", "Virement salaire", true);
-        tx(a6, TransactionType.DEPENSE, "30.00", "2026-11-04", "Netflix abonnement", true);
-        tx(a6, TransactionType.DEPENSE, "220.00", "2026-10-31", "Inscription université", true);
-        tx(a6, TransactionType.DEPENSE, "18.50", "2026-10-26", "Taxi Bolt", true);
+        // ----- Mois en cours : transactions déjà disponibles -----
+        tx(a1, TransactionType.REVENU, "1500.00", day(0, 1), "Virement salaire", true);
+        tx(a1, TransactionType.DEPENSE, "85.40", day(0, 2), "Carrefour Lac 2", true);
 
-        tx(a7, TransactionType.REVENU, "2500.00", "2026-11-01", "Salaire novembre", true);
-        tx(a7, TransactionType.DEPENSE, "75.00", "2026-11-02", "Restaurant Dar El Jeld", true);
-        tx(a7, TransactionType.DEPENSE, "110.00", "2026-10-30", "Facture SONEDE", true);
-        tx(a7, TransactionType.DEPENSE, "55.00", "2026-10-22", "Librairie Al Kitab", true);
+        tx(a4, TransactionType.REVENU, "900.00", day(0, 1), "Virement salaire", true);
+        tx(a4, TransactionType.DEPENSE, "45.00", day(0, 2), "Monoprix La Marsa", true);
+        tx(a3, TransactionType.REVENU, "200.00", day(0, 1), "Versement mensuel", true);
 
-        tx(a8, TransactionType.REVENU, "500.00", "2026-10-30", "Versement épargne", true);
-        tx(a8, TransactionType.REVENU, "1000.00", "2026-10-01", "Prime annuelle", true);
+        // ----- Comptes à connecter : mois précédent et mois en cours -----
+        tx(a5, TransactionType.REVENU, "1800.00", day(0, 1), "Salaire du mois", true);
+        tx(a5, TransactionType.DEPENSE, "95.60", day(0, 3), "Carrefour Market", true);
+        tx(a5, TransactionType.DEPENSE, "40.00", day(0, 3), "Station essence Agil", true);
+        tx(a5, TransactionType.DEPENSE, "65.00", day(1, 28), "Facture Ooredoo", true);
+        tx(a5, TransactionType.DEPENSE, "150.00", day(1, 20), "Clinique Les Jasmins", true);
+
+        tx(a6, TransactionType.REVENU, "700.00", day(0, 1), "Virement salaire", true);
+        tx(a6, TransactionType.DEPENSE, "30.00", day(0, 4), "Netflix abonnement", true);
+        tx(a6, TransactionType.DEPENSE, "220.00", day(1, 30), "Inscription université", true);
+        tx(a6, TransactionType.DEPENSE, "18.50", day(1, 26), "Taxi Bolt", true);
+
+        tx(a7, TransactionType.REVENU, "2500.00", day(0, 1), "Salaire du mois", true);
+        tx(a7, TransactionType.DEPENSE, "75.00", day(0, 2), "Restaurant Dar El Jeld", true);
+        tx(a7, TransactionType.DEPENSE, "110.00", day(1, 30), "Facture SONEDE", true);
+        tx(a7, TransactionType.DEPENSE, "55.00", day(1, 22), "Librairie Al Kitab", true);
+
+        tx(a8, TransactionType.REVENU, "500.00", day(1, 30), "Versement épargne", true);
+        tx(a8, TransactionType.REVENU, "1000.00", day(2, 1), "Prime annuelle", true);
 
         // ----- Nouvelles transactions « côté banque » : récupérées à « Actualiser » (US08) -----
-        tx(a1, TransactionType.DEPENSE, "42.30", "2026-11-04", "Pharmacie du Lac", false);
-        tx(a1, TransactionType.REVENU, "120.00", "2026-11-05", "Virement reçu", false);
-        tx(a4, TransactionType.DEPENSE, "80.00", "2026-11-05", "Facture Ooredoo", false);
-        tx(a5, TransactionType.DEPENSE, "28.00", "2026-11-05", "Taxi Uber", false);
-        tx(a6, TransactionType.DEPENSE, "60.00", "2026-11-05", "Monoprix Menzah", false);
-        tx(a7, TransactionType.DEPENSE, "45.00", "2026-11-05", "Cinéma Pathé", false);
+        tx(a1, TransactionType.DEPENSE, "42.30", day(0, 4), "Pharmacie du Lac", false);
+        tx(a1, TransactionType.REVENU, "120.00", day(0, 5), "Virement reçu", false);
+        tx(a4, TransactionType.DEPENSE, "80.00", day(0, 5), "Facture Ooredoo", false);
+        tx(a5, TransactionType.DEPENSE, "28.00", day(0, 5), "Taxi Uber", false);
+        tx(a6, TransactionType.DEPENSE, "60.00", day(0, 5), "Monoprix Menzah", false);
+        tx(a7, TransactionType.DEPENSE, "45.00", day(0, 5), "Cinéma Pathé", false);
     }
 
-    private User user(String name, String email, Role role, boolean active, String createdAt, String password) {
+    // Jour « day » du mois situé « monthsAgo » mois avant le mois en cours, jamais dans le futur
+    private static LocalDate day(int monthsAgo, int day) {
+        LocalDate today = LocalDate.now();
+        YearMonth month = YearMonth.from(today).minusMonths(monthsAgo);
+        int d = Math.min(day, month.lengthOfMonth());
+        if (monthsAgo == 0) {
+            d = Math.min(d, today.getDayOfMonth());
+        }
+        return month.atDay(d);
+    }
+
+    private static String money(double amount) {
+        return BigDecimal.valueOf(amount).setScale(2, RoundingMode.HALF_UP).toPlainString();
+    }
+
+    private User user(String name, String email, Role role, boolean active, LocalDate createdAt, String password) {
         User u = new User();
         u.setName(name);
         u.setEmail(email);
         u.setPasswordHash(passwordEncoder.encode(password));
         u.setRole(role);
         u.setActive(active);
-        u.setCreatedAt(LocalDate.parse(createdAt));
+        u.setCreatedAt(createdAt);
         u.setCguVersion("CGU-1.0");
-        u.setCguAcceptedAt(LocalDate.parse(createdAt));
+        u.setCguAcceptedAt(createdAt);
         return userRepository.save(u);
     }
 
@@ -147,13 +181,13 @@ public class DataSeeder implements CommandLineRunner {
         return accountRepository.save(a);
     }
 
-    private void tx(Account account, TransactionType type, String amount, String date,
+    private void tx(Account account, TransactionType type, String amount, LocalDate date,
                     String description, boolean synced) {
         Transaction t = new Transaction();
         t.setAccount(account);
         t.setType(type);
         t.setAmount(new BigDecimal(amount));
-        t.setDate(LocalDate.parse(date));
+        t.setDate(date);
         t.setDescription(description);
         t.setCategory(categorizationService.categorize(description)); // US09
         t.setSynced(synced);

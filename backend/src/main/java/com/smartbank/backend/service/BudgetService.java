@@ -1,4 +1,3 @@
-
 package com.smartbank.backend.service;
 
 import com.smartbank.backend.dto.BudgetAlertDto;
@@ -105,8 +104,8 @@ public class BudgetService {
             );
         }
 
-        // Vérifier le total de tous les budgets, tous mois confondus
-        validateAvailableBalance(userId, request.amount(), null);
+        // Vérifier le total des budgets de ce mois
+        validateAvailableBalance(userId, request.month(), request.amount(), null);
 
         Budget budget = new Budget();
         budget.setUser(userRepository.getReferenceById(userId));
@@ -137,7 +136,7 @@ public class BudgetService {
         }
 
         // Exclure l'ancien montant avant de vérifier le nouveau
-        validateAvailableBalance(userId, amount, id);
+        validateAvailableBalance(userId, budget.getMonth(), amount, id);
 
         budget.setAmount(amount);
 
@@ -152,9 +151,10 @@ public class BudgetService {
         budgetRepository.delete(findOwned(userId, id));
     }
 
-    // Vérifier que le total des budgets ne dépasse pas le solde des comptes
+    // Vérifier que le total des budgets du mois ne dépasse pas le solde des comptes
     private void validateAvailableBalance(
             Long userId,
+            String month,
             BigDecimal proposedAmount,
             Long excludedBudgetId
     ) {
@@ -167,9 +167,9 @@ public class BudgetService {
             );
         }
 
-        // Somme des budgets existants, tous mois confondus
+        // Somme des budgets existants du même mois (chaque mois repart de zéro)
         BigDecimal existingBudgets = budgetRepository
-                .findByUserIdOrderByIdAsc(userId)
+                .findByUserIdAndMonthOrderByIdAsc(userId, month)
                 .stream()
                 .filter(b -> !"Salaire".equalsIgnoreCase(
                         b.getCategory().getName()
@@ -193,7 +193,7 @@ public class BudgetService {
 
             throw new ApiException(
                     HttpStatus.BAD_REQUEST,
-                    "Budget refusé ! Le total de vos budgets (" +
+                    "Budget refusé ! Le total de vos budgets de " + month + " (" +
                             newTotal +
                             " TND) dépasse le solde total de vos comptes (" +
                             totalBalance +

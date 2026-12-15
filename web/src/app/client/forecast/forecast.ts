@@ -16,6 +16,7 @@ import {
   ForecastService,
   ForecastSummary,
 } from '../../core/services/forecast.service';
+import { httpErrorMessage } from '../../core/utils/http-error';
 
 Chart.register(...registerables);
 
@@ -122,13 +123,12 @@ export class Forecast implements OnDestroy {
     this.loading.set(true);
     this.error.set('');
 
-    const result = await this.forecastService.load();
-
-    if (result) {
-      this.forecast.set(result);
-    } else {
+    try {
+      this.forecast.set(await this.forecastService.load());
+    } catch (err) {
+      this.forecast.set(null);
       this.error.set(
-        'Impossible de récupérer les prévisions. Veuillez réessayer.'
+        httpErrorMessage(err, 'Impossible de récupérer les prévisions. Veuillez réessayer.')
       );
     }
 

@@ -5,9 +5,11 @@ import com.smartbank.backend.dto.ForecastDto;
 import com.smartbank.backend.entity.Account;
 import com.smartbank.backend.entity.Transaction;
 import com.smartbank.backend.entity.TransactionType;
+import com.smartbank.backend.exception.ApiException;
 import com.smartbank.backend.repository.AccountRepository;
 import com.smartbank.backend.repository.TransactionRepository;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +29,7 @@ public class ForecastService {
     private static final int HORIZON_MONTHS = 3;
     private static final int HISTORY_MONTHS = 6;
     private static final int EVALUATION_MONTHS = 6;
+    private static final int MIN_TRAINING_MONTHS = 3;
 
     private static final BigDecimal ZERO = BigDecimal.ZERO;
 
@@ -47,8 +50,9 @@ public class ForecastService {
                 accountRepository.findByUserIdOrderByIdAsc(userId);
 
         if (accounts.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Aucun compte connecté pour cet utilisateur."
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
+                    "Connectez d'abord un compte bancaire pour obtenir une prévision."
             );
         }
 
@@ -56,7 +60,8 @@ public class ForecastService {
 
         if (accounts.stream().anyMatch(
                 a -> !currency.equals(a.getCurrency()))) {
-            throw new IllegalArgumentException(
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
                     "Les comptes doivent utiliser la même devise."
             );
         }
@@ -102,32 +107,29 @@ public class ForecastService {
             monthlyFlows.put(month, flow);
         }
 
-        // Backtesting : chaque mois est prédit avec les 6 mois précédents.
+        // Premier mois disposant de données : les mois antérieurs ne sont pas
+        // comptés comme des flux nuls (cela fausserait la moyenne).
+        YearMonth firstDataMonth = monthlyFlows.keySet().stream()
+                .min(YearMonth::compareTo)
+                .orElse(null);
+
+        // Backtesting : chaque mois est prédit avec la moyenne des (au plus)
+        // 6 mois précédents ; il faut au moins MIN_TRAINING_MONTHS mois d'historique.
         BigDecimal absoluteErrorSum = ZERO;
         BigDecimal squaredErrorSum = ZERO;
+        int samples = 0;
 
-        for (int i = 0; i < EVALUATION_MONTHS; i++) {
+        for (int i = 0; i < EVALUATION_MONTHS && firstDataMonth != null; i++) {
 
             YearMonth targetMonth =
                     firstEvaluationMonth.plusMonths(i);
 
-            BigDecimal trainingTotal = ZERO;
+            BigDecimal predictedFlow =
+                    averageFlow(monthlyFlows, firstDataMonth, targetMonth.minusMonths(1));
 
-            for (int j = HISTORY_MONTHS; j >= 1; j--) {
-
-                YearMonth historyMonth =
-                        targetMonth.minusMonths(j);
-
-                trainingTotal = trainingTotal.add(
-                        monthlyFlows.getOrDefault(historyMonth, ZERO)
-                );
+            if (predictedFlow == null) {
+                continue;
             }
-
-            BigDecimal predictedFlow = trainingTotal.divide(
-                    BigDecimal.valueOf(HISTORY_MONTHS),
-                    8,
-                    RoundingMode.HALF_UP
-            );
 
             BigDecimal actualFlow =
                     monthlyFlows.getOrDefault(targetMonth, ZERO);
@@ -135,45 +137,35 @@ public class ForecastService {
             BigDecimal error = predictedFlow.subtract(actualFlow);
 
             absoluteErrorSum = absoluteErrorSum.add(error.abs());
-
-            squaredErrorSum = squaredErrorSum.add(
-                    error.multiply(error)
-            );
+            squaredErrorSum = squaredErrorSum.add(error.multiply(error));
+            samples++;
         }
 
-        BigDecimal sampleCount =
-                BigDecimal.valueOf(EVALUATION_MONTHS);
+        BigDecimal mae = null;
+        BigDecimal mse = null;
+        BigDecimal rmse = null;
 
-        BigDecimal mae = absoluteErrorSum.divide(
-                sampleCount, 2, RoundingMode.HALF_UP
-        );
+        if (samples > 0) {
+            BigDecimal sampleCount = BigDecimal.valueOf(samples);
 
-        BigDecimal mse = squaredErrorSum.divide(
-                sampleCount, 2, RoundingMode.HALF_UP
-        );
-
-        BigDecimal rmse = squaredErrorSum
-                .divide(sampleCount, 8, RoundingMode.HALF_UP)
-                .sqrt(MathContext.DECIMAL128)
-                .setScale(2, RoundingMode.HALF_UP);
-
-        // Calcul du flux net moyen des 6 derniers mois clôturés.
-        BigDecimal recentFlowsTotal = ZERO;
-
-        for (int i = HISTORY_MONTHS - 1; i >= 0; i--) {
-
-            YearMonth month = lastClosedMonth.minusMonths(i);
-
-            recentFlowsTotal = recentFlowsTotal.add(
-                    monthlyFlows.getOrDefault(month, ZERO)
-            );
+            mae = absoluteErrorSum.divide(sampleCount, 2, RoundingMode.HALF_UP);
+            mse = squaredErrorSum.divide(sampleCount, 2, RoundingMode.HALF_UP);
+            rmse = squaredErrorSum
+                    .divide(sampleCount, 8, RoundingMode.HALF_UP)
+                    .sqrt(MathContext.DECIMAL128)
+                    .setScale(2, RoundingMode.HALF_UP);
         }
 
-        BigDecimal averageFlow = recentFlowsTotal.divide(
-                BigDecimal.valueOf(HISTORY_MONTHS),
-                2,
-                RoundingMode.HALF_UP
-        );
+        // Flux net moyen des derniers mois clôturés disposant de données.
+        BigDecimal averageFlow = firstDataMonth == null
+                ? ZERO
+                : averageFlow(monthlyFlows, firstDataMonth, lastClosedMonth);
+
+        if (averageFlow == null) {
+            averageFlow = ZERO;
+        }
+
+        averageFlow = averageFlow.setScale(2, RoundingMode.HALF_UP);
 
         // Prévision du solde pour les 3 prochains mois.
         List<ForecastDto.ForecastPoint> forecasts =
@@ -198,14 +190,42 @@ public class ForecastService {
         return new ForecastDto(
                 currentBalance.setScale(2, RoundingMode.HALF_UP),
                 HORIZON_MONTHS,
-                "Moyenne des flux nets mensuels sur 6 mois",
+                "Moyenne des flux nets mensuels (jusqu'à 6 derniers mois)",
                 "Estimation indicative : les résultats ne garantissent pas le solde futur.",
                 mae,
                 mse,
                 rmse,
-                EVALUATION_MONTHS,
-                "Évaluation sur 6 mois historiques. Les erreurs mesurent l'écart entre les flux nets mensuels prévus et réels.",
+                samples,
+                samples > 0
+                        ? "Évaluation sur " + samples + " mois historiques. Les erreurs mesurent l'écart entre les flux nets mensuels prévus et réels."
+                        : "Historique insuffisant pour évaluer le modèle (au moins " + (MIN_TRAINING_MONTHS + 1) + " mois nécessaires).",
                 forecasts
         );
+    }
+
+    // Moyenne des flux nets des (au plus) HISTORY_MONTHS mois se terminant à lastMonth,
+    // sans remonter avant firstDataMonth. Renvoie null s'il y a moins de MIN_TRAINING_MONTHS mois.
+    private static BigDecimal averageFlow(
+            Map<YearMonth, BigDecimal> monthlyFlows,
+            YearMonth firstDataMonth,
+            YearMonth lastMonth) {
+
+        BigDecimal total = ZERO;
+        int months = 0;
+
+        for (int j = 0; j < HISTORY_MONTHS; j++) {
+            YearMonth month = lastMonth.minusMonths(j);
+            if (month.isBefore(firstDataMonth)) {
+                break;
+            }
+            total = total.add(monthlyFlows.getOrDefault(month, ZERO));
+            months++;
+        }
+
+        if (months < MIN_TRAINING_MONTHS) {
+            return null;
+        }
+
+        return total.divide(BigDecimal.valueOf(months), 8, RoundingMode.HALF_UP);
     }
 }

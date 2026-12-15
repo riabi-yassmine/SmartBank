@@ -15,8 +15,6 @@ import java.math.BigDecimal;
 @Order(2)
 public class BudgetSeeder implements CommandLineRunner {
 
-    // Même mois que les transactions de démonstration
-    private static final String MONTH = "2026-11";
 
     private final BudgetRepository budgetRepository;
     private final UserRepository userRepository;
@@ -44,10 +42,11 @@ public class BudgetSeeder implements CommandLineRunner {
         seed("ameni@test.tn", "Alimentation", "200.00");
     }
 
+    // Budgets du mois en cours, comme les transactions de démonstration
     private void seed(String email, String categoryName, String amount) {
         userRepository.findByEmailIgnoreCase(email).ifPresent(user ->
                 categoryRepository.findByName(categoryName).ifPresent(category ->
                         budgetService.create(user.getId(),
-                                new CreateBudgetRequest(category.getId(), MONTH, new BigDecimal(amount)))));
+                                new CreateBudgetRequest(category.getId(), BudgetService.currentMonth(), new BigDecimal(amount)))));
     }
 }
